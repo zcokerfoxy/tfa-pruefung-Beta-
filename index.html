@@ -2,10 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="TFA Prüfung">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Interaktive Prüfungsvorbereitung – Praktische Prüfung TFA (Kaufmännischer Teil)</title>
 <style>
   :root {
@@ -28,26 +25,18 @@
     --radius: 12px;
     --shadow: 0 4px 14px rgba(15, 23, 42, 0.07);
   }
-  * {
-    box-sizing: border-box;
-    -webkit-tap-highlight-color: rgba(26, 75, 110, 0.15);
-  }
-  html {
-    -webkit-text-size-adjust: 100%;
-    scroll-behavior: smooth;
-  }
+  * { box-sizing: border-box; }
   body {
     margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     background: var(--bg);
     color: var(--text);
     line-height: 1.55;
-    padding-bottom: env(safe-area-inset-bottom);
   }
   header {
     background: linear-gradient(135deg, var(--primary) 0%, #10324a 100%);
     color: #fff;
-    padding: calc(14px + env(safe-area-inset-top)) 20px 14px;
+    padding: 18px 24px;
     position: sticky;
     top: 0;
     z-index: 100;
@@ -60,18 +49,18 @@
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    gap: 14px;
   }
   .brand h1 {
     margin: 0;
-    font-size: 1.18rem;
+    font-size: 1.25rem;
     font-weight: 700;
     letter-spacing: -0.01em;
   }
   .brand p {
     margin: 2px 0 0;
-    font-size: 0.82rem;
-    opacity: 0.9;
+    font-size: 0.85rem;
+    opacity: 0.88;
   }
   .toolbar {
     display: flex;
@@ -81,45 +70,42 @@
   }
   button {
     font-family: inherit;
-    font-size: 0.92rem;
+    font-size: 0.88rem;
     font-weight: 600;
     border: none;
-    border-radius: 10px;
-    padding: 10px 15px;
-    min-height: 44px; /* Apple HIG Touch-Ziel */
+    border-radius: 8px;
+    padding: 8px 14px;
     cursor: pointer;
-    touch-action: manipulation;
-    transition: background 0.15s ease, transform 0.1s ease;
+    transition: all 0.15s ease;
     display: inline-flex;
     align-items: center;
-    justify-content: center;
     gap: 6px;
-    -webkit-appearance: none;
   }
-  button:active { transform: scale(0.98); }
-  .btn-light { background: rgba(255,255,255,0.18); color: #fff; border: 1px solid rgba(255,255,255,0.32); }
-  .btn-light:active { background: rgba(255,255,255,0.3); }
+  button:hover { transform: translateY(-1px); }
+  button:active { transform: translateY(0); }
+  .btn-light { background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.28); }
+  .btn-light:hover { background: rgba(255,255,255,0.26); }
   .btn-accent { background: var(--accent); color: #fff; }
-  .btn-accent:active { background: #0f766e; }
+  .btn-accent:hover { background: #0f766e; }
   .btn-primary { background: var(--primary); color: #fff; }
-  .btn-primary:active { background: var(--primary-light); }
+  .btn-primary:hover { background: var(--primary-light); }
   .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--border); }
-  .btn-outline:active { background: var(--primary-bg); border-color: var(--primary); }
-  .btn-sm { padding: 8px 12px; min-height: 40px; font-size: 0.86rem; }
+  .btn-outline:hover { background: var(--primary-bg); border-color: var(--primary); }
+  .btn-warn { background: var(--warn); color: #fff; }
+  .btn-danger { background: var(--danger); color: #fff; }
+  .btn-sm { padding: 5px 10px; font-size: 0.82rem; }
 
   .container {
     max-width: 1280px;
-    margin: 18px auto;
-    padding: 0 18px 60px;
+    margin: 22px auto;
+    padding: 0 20px 60px;
     display: grid;
-    grid-template-columns: 300px 1fr;
-    gap: 20px;
+    grid-template-columns: 290px 1fr;
+    gap: 22px;
     align-items: start;
   }
-  /* iPad Hochformat & kleinere Screens */
-  @media (max-width: 1024px) {
+  @media (max-width: 960px) {
     .container { grid-template-columns: 1fr; }
-    header { position: static; }
   }
 
   /* Sidebar */
@@ -129,13 +115,13 @@
     box-shadow: var(--shadow);
     padding: 18px;
     position: sticky;
-    top: 96px;
+    top: 90px;
   }
-  @media (max-width: 1024px) {
+  @media (max-width: 960px) {
     .sidebar { position: static; }
   }
   .sidebar h2 {
-    font-size: 0.92rem;
+    font-size: 0.95rem;
     text-transform: uppercase;
     letter-spacing: 0.04em;
     color: var(--muted);
@@ -145,7 +131,7 @@
     background: var(--primary-bg);
     padding: 12px;
     border-radius: 10px;
-    margin-bottom: 14px;
+    margin-bottom: 16px;
   }
   .progress-bar-bg {
     width: 100%;
@@ -167,40 +153,32 @@
     margin: 0;
     display: flex;
     flex-direction: column;
-    gap: 8px;
-  }
-  @media (max-width: 1024px) {
-    .nav-list {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 8px;
-    }
+    gap: 6px;
   }
   .nav-item {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 12px 14px;
-    min-height: 48px;
-    border-radius: 10px;
-    border: 1px solid #e2e8f0;
+    padding: 10px 12px;
+    border-radius: 9px;
+    border: 1px solid transparent;
     cursor: pointer;
-    touch-action: manipulation;
-    font-size: 0.92rem;
+    font-size: 0.9rem;
+    transition: all 0.15s;
     background: #f8fafc;
   }
+  .nav-item:hover { background: var(--primary-bg); }
   .nav-item.active {
     background: var(--primary);
     color: #fff;
-    border-color: var(--primary);
     font-weight: 600;
   }
-  .nav-item.active .nav-sub { color: rgba(255,255,255,0.85); }
+  .nav-item.active .nav-sub { color: rgba(255,255,255,0.82); }
   .nav-title { display: block; font-weight: 600; }
-  .nav-sub { display: block; font-size: 0.78rem; color: var(--muted); }
+  .nav-sub { display: block; font-size: 0.76rem; color: var(--muted); }
   .status-dot {
-    width: 12px;
-    height: 12px;
+    width: 11px;
+    height: 11px;
     border-radius: 50%;
     flex-shrink: 0;
     background: #cbd5e1;
@@ -215,7 +193,7 @@
     background: var(--card);
     border-radius: var(--radius);
     box-shadow: var(--shadow);
-    padding: 22px;
+    padding: 24px;
   }
 
   /* Timer Banner */
@@ -229,12 +207,12 @@
     border-left: 6px solid var(--primary);
     border-radius: var(--radius);
     box-shadow: var(--shadow);
-    padding: 14px 18px;
+    padding: 14px 20px;
   }
   .timer-bar.warning { border-left-color: var(--warn); background: #fffbeb; }
   .timer-bar.expired { border-left-color: var(--danger); background: #fef2f2; }
   .timer-display {
-    font-size: 1.85rem;
+    font-size: 1.75rem;
     font-weight: 800;
     font-variant-numeric: tabular-nums;
     color: var(--primary);
@@ -244,9 +222,9 @@
 
   .badge {
     display: inline-block;
-    padding: 4px 10px;
+    padding: 3px 9px;
     border-radius: 99px;
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     font-weight: 700;
     background: var(--primary-bg);
     color: var(--primary);
@@ -257,26 +235,21 @@
     background: #f8fafc;
     border: 1px solid #e2e8f0;
     border-radius: 10px;
-    padding: 16px;
+    padding: 18px;
     margin: 14px 0;
   }
   .situation-box h3 { margin-top: 0; color: var(--primary); }
 
-  /* Data Tables mit flüssigem iPad-Touch-Scroll */
-  .table-wrap {
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    margin: 14px 0;
-    border-radius: 8px;
-  }
+  /* Data Tables */
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
   table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 0.9rem;
+    font-size: 0.88rem;
   }
   th, td {
     border: 1px solid #cbd5e1;
-    padding: 10px 10px;
+    padding: 8px 10px;
     text-align: left;
     vertical-align: top;
   }
@@ -291,7 +264,7 @@
   .step-card {
     border: 1px solid #e2e8f0;
     border-radius: 10px;
-    padding: 16px;
+    padding: 18px;
     margin-bottom: 18px;
     background: #fff;
   }
@@ -302,40 +275,33 @@
     align-items: center;
     gap: 10px;
     margin-bottom: 10px;
-    padding-bottom: 10px;
+    padding-bottom: 8px;
     border-bottom: 1px solid #f1f5f9;
   }
   .step-title {
     font-weight: 700;
-    font-size: 1.04rem;
+    font-size: 1.02rem;
     color: var(--primary);
   }
-  .step-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .step-actions { display: flex; flex-wrap: wrap; gap: 6px; }
 
-  /* Mindestens 16px Schriftgröße verhindert automatisches Heranzoomen in iPadOS Safari! */
   textarea, input[type="text"], input[type="number"], select {
     width: 100%;
-    padding: 11px 12px;
+    padding: 10px 12px;
     border: 1px solid #cbd5e1;
-    border-radius: 10px;
+    border-radius: 8px;
     font-family: inherit;
-    font-size: 16px;
+    font-size: 0.92rem;
     background: #fff;
     color: var(--text);
-    -webkit-appearance: none;
   }
-  textarea { min-height: 130px; resize: vertical; }
+  textarea { min-height: 115px; resize: vertical; }
   textarea:focus, input:focus, select:focus {
     outline: none;
     border-color: var(--primary);
-    box-shadow: 0 0 0 3px rgba(26, 75, 110, 0.16);
+    box-shadow: 0 0 0 3px rgba(26, 75, 110, 0.14);
   }
-  .calc-input {
-    width: 125px !important;
-    text-align: right;
-    padding: 8px 10px !important;
-    font-size: 16px !important;
-  }
+  .calc-input { width: 110px !important; text-align: right; padding: 5px 8px !important; }
 
   /* Collapsible Hint & Solution Boxes */
   .hint-box, .solution-box {
@@ -343,7 +309,7 @@
     padding: 14px 16px;
     border-radius: 9px;
     display: none;
-    font-size: 0.94rem;
+    font-size: 0.9rem;
   }
   .hint-box.open {
     display: block;
@@ -357,16 +323,16 @@
     border-left: 4px solid var(--accent);
     color: #134e4a;
   }
-  .hint-box h4, .solution-box h4 { margin: 0 0 6px; font-size: 0.98rem; }
+  .hint-box h4, .solution-box h4 { margin: 0 0 6px; font-size: 0.95rem; }
 
-  /* Interactive Sortable List */
+  /* Interactive Sortable List (DIN 5007 & Prozessschritte) */
   .sort-list {
     list-style: none;
     padding: 0;
     margin: 10px 0;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 6px;
   }
   .sort-item {
     display: flex;
@@ -374,14 +340,13 @@
     justify-content: space-between;
     background: #f8fafc;
     border: 1px solid #cbd5e1;
-    border-radius: 10px;
-    padding: 10px 12px;
+    border-radius: 8px;
+    padding: 8px 12px;
     gap: 10px;
   }
   .sort-item.correct { background: var(--success-bg); border-color: var(--success); }
   .sort-item.wrong { background: var(--danger-bg); border-color: var(--danger); }
-  .sort-controls { display: flex; gap: 8px; flex-shrink: 0; }
-  .sort-controls button { min-width: 44px; min-height: 44px; padding: 8px; }
+  .sort-controls { display: flex; gap: 4px; }
 
   /* Self-check & Navigation Footer */
   .self-check-bar {
@@ -398,24 +363,22 @@
   }
   .footer-nav {
     display: flex;
-    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    gap: 12px;
     margin-top: 18px;
     padding-top: 16px;
     border-top: 1px solid #e2e8f0;
   }
 
-  /* Modal */
+  /* Modal for Anlagen / Nachschlagewerk */
   .modal-backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(15, 23, 42, 0.6);
+    background: rgba(15, 23, 42, 0.55);
     display: none;
     align-items: center;
     justify-content: center;
-    padding: 16px;
+    padding: 20px;
     z-index: 200;
   }
   .modal-backdrop.open { display: flex; }
@@ -426,8 +389,7 @@
     width: 100%;
     max-height: 88vh;
     overflow-y: auto;
-    -webkit-overflow-scrolling: touch;
-    padding: 20px;
+    padding: 24px;
     box-shadow: 0 20px 40px rgba(0,0,0,0.25);
   }
   .modal-header {
@@ -436,10 +398,9 @@
     align-items: center;
     border-bottom: 1px solid #e2e8f0;
     padding-bottom: 12px;
-    margin-bottom: 14px;
-    gap: 10px;
+    margin-bottom: 16px;
   }
-  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
   .tab-btn { background: #e2e8f0; color: var(--text); }
   .tab-btn.active { background: var(--primary); color: #fff; }
   .tab-panel { display: none; }
@@ -448,18 +409,14 @@
   /* Toast notification */
   .toast {
     position: fixed;
-    bottom: calc(20px + env(safe-area-inset-bottom));
+    bottom: 20px;
     right: 20px;
-    left: 20px;
-    max-width: 460px;
-    margin: 0 auto;
-    text-align: center;
     background: #1e293b;
     color: #fff;
-    padding: 12px 18px;
-    border-radius: 10px;
-    font-size: 0.92rem;
-    box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.2);
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.25s;
@@ -479,13 +436,16 @@
 <header>
   <div class="header-inner">
     <div class="brand">
-      <h1>🐾 Prüfungsvorbereitung TFA (Kaufmännischer Teil)</h1>
-      <p>iPad- &amp; Web-Simulation mit 24-Minuten-Timer, Lösungshinweisen &amp; Export</p>
+      <h1>🐾 Interaktive Prüfungsvorbereitung – Praktische Prüfung TFA (Kaufmännischer Teil)</h1>
+      <p>Trainingssimulation mit 24-Minuten-Vorbereitungstimer, Lösungshinweisen, Zwischenspeicherung &amp; Export</p>
     </div>
     <div class="toolbar">
-      <button type="button" class="btn-light" onclick="openAnlagenModal()">📚 Anlagen &amp; Tabellen</button>
-      <button type="button" class="btn-light" onclick="saveToLocal(true)">💾 Speichern</button>
-      <button type="button" class="btn-accent" onclick="openExportModal()">📤 Export / Sichern</button>
+      <button class="btn-light" onclick="openAnlagenModal()">📚 Anlagen &amp; Tabellen (GTV, SV, LSt)</button>
+      <button class="btn-light" onclick="saveToLocal(true)">💾 Zwischenspeichern</button>
+      <button class="btn-accent" onclick="downloadProgressJSON()">⬇️ Stand herunterladen (.json)</button>
+      <button class="btn-light" onclick="document.getElementById('importFile').click()">⬆️ Stand laden</button>
+      <input type="file" id="importFile" accept=".json" style="display:none" onchange="importProgressJSON(event)">
+      <button class="btn-light" onclick="exportSummaryHTML()">📄 Ausarbeitung exportieren (.html)</button>
     </div>
   </div>
 </header>
@@ -494,28 +454,28 @@
   <aside class="sidebar">
     <h2>Prüfungsfälle (Variationen)</h2>
     <div class="progress-box">
-      <div style="display:flex;justify-content:space-between;font-size:0.86rem;font-weight:700;">
+      <div style="display:flex;justify-content:space-between;font-size:0.84rem;font-weight:700;">
         <span>Bearbeitungsstand</span>
         <span id="progressText">0 / 8 erledigt</span>
       </div>
       <div class="progress-bar-bg">
         <div class="progress-bar-fill" id="progressBar"></div>
       </div>
-      <div id="storageHint" style="font-size:0.78rem;color:var(--muted);margin-top:4px;">
-        Eingaben werden automatisch zwischengespeichert.
+      <div style="font-size:0.76rem;color:var(--muted);margin-top:4px;">
+        Alle Eingaben werden automatisch im Browser zwischengespeichert.
       </div>
     </div>
 
-    <div style="margin-bottom:14px;">
-      <label for="studentName" style="font-size:0.84rem;font-weight:700;color:var(--muted);display:block;margin-bottom:4px;">Name des Prüflings (für Export):</label>
-      <input type="text" id="studentName" placeholder="Vor- und Nachname..." oninput="saveToLocal(false)">
+    <div style="margin-bottom:12px;">
+      <label for="studentName" style="font-size:0.8rem;font-weight:700;color:var(--muted);display:block;margin-bottom:4px;">Name des Prüflings (für Export):</label>
+      <input type="text" id="studentName" placeholder="Vor- und Nachname eingeben..." oninput="saveToLocal(false)">
     </div>
 
     <ul class="nav-list" id="navList"></ul>
 
-    <div style="margin-top:16px;padding-top:12px;border-top:1px solid #e2e8f0;display:flex;flex-direction:column;gap:8px;">
-      <button type="button" class="btn-outline btn-sm" onclick="window.print()">🖨️ Aktuellen Fall drucken / PDF</button>
-      <button type="button" class="btn-outline btn-sm" style="color:var(--danger);border-color:#fecaca;" onclick="resetAllData()">🗑️ Alle Eingaben zurücksetzen</button>
+    <div style="margin-top:16px;padding-top:12px;border-top:1px solid #e2e8f0;display:flex;flex-direction:column;gap:6px;">
+      <button class="btn-outline btn-sm" onclick="window.print()">🖨️ Aktuellen Fall drucken</button>
+      <button class="btn-outline btn-sm" style="color:var(--danger);border-color:#fecaca;" onclick="resetAllData()">🗑️ Alle Eingaben zurücksetzen</button>
     </div>
   </aside>
 
@@ -524,13 +484,13 @@
     <div class="timer-bar" id="timerBar">
       <div>
         <div style="font-size:0.8rem;font-weight:700;text-transform:uppercase;color:var(--muted);">
-          ⏱️ Vorbereitungszeit (24:00 Min. + 6 Min. Fachgespräch)
+          ⏱️ Vorbereitungszeit (Prüfungsvorgabe: 24:00 Min. + 6 Min. Fachgespräch)
         </div>
         <div class="timer-display" id="timerDisplay">24:00</div>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:8px;">
-        <button type="button" class="btn-primary" id="timerStartBtn" onclick="toggleTimer()">▶️ Timer starten</button>
-        <button type="button" class="btn-outline" onclick="resetTimer()">🔄 Auf 24:00</button>
+        <button class="btn-primary" id="timerStartBtn" onclick="toggleTimer()">▶️ Timer starten</button>
+        <button class="btn-outline" onclick="resetTimer()">🔄 Auf 24:00 zurücksetzen</button>
       </div>
     </div>
 
@@ -543,14 +503,14 @@
 <div class="modal-backdrop" id="anlagenModal" onclick="if(event.target===this) closeAnlagenModal()">
   <div class="modal">
     <div class="modal-header">
-      <h2 style="margin:0;color:var(--primary);font-size:1.15rem;">📚 Arbeitsgrundlagen &amp; Tabellen</h2>
-      <button type="button" class="btn-outline btn-sm" onclick="closeAnlagenModal()">✖️ Schließen</button>
+      <h2 style="margin:0;color:var(--primary);">📚 Arbeitsgrundlagen &amp; Tabellen für die Prüfung</h2>
+      <button class="btn-outline btn-sm" onclick="closeAnlagenModal()">✖️ Schließen</button>
     </div>
     <div class="tabs">
-      <button type="button" class="tab-btn active" onclick="switchTab(event, 'tab-gtv')">1. Gehaltstarifvertrag</button>
-      <button type="button" class="tab-btn" onclick="switchTab(event, 'tab-sv')">2. Sozialversicherung (2026)</button>
-      <button type="button" class="tab-btn" onclick="switchTab(event, 'tab-lst')">3. Lohnsteuer (2026)</button>
-      <button type="button" class="tab-btn" onclick="switchTab(event, 'tab-brief')">4. Briefkopf &amp; Formeln</button>
+      <button class="tab-btn active" onclick="switchTab(event, 'tab-gtv')">1. Gehaltstarifvertrag TFA</button>
+      <button class="tab-btn" onclick="switchTab(event, 'tab-sv')">2. Sozialversicherung (2026)</button>
+      <button class="tab-btn" onclick="switchTab(event, 'tab-lst')">3. Lohnsteuertabelle (2026)</button>
+      <button class="tab-btn" onclick="switchTab(event, 'tab-brief')">4. Briefbogen &amp; Formeln</button>
     </div>
 
     <div id="tab-gtv" class="tab-panel active">
@@ -577,7 +537,7 @@
           </tbody>
         </table>
       </div>
-      <p style="font-size:0.86rem;color:var(--muted);">Ausbildungsvergütung: 1. Ausbildungsjahr 1.000,00 € | 2. Ausbildungsjahr 1.100,00 € | 3. Ausbildungsjahr 1.200,00 €.</p>
+      <p style="font-size:0.85rem;color:var(--muted);">Ausbildungsvergütung: 1. Ausbildungsjahr 1.000,00 € | 2. Ausbildungsjahr 1.100,00 € | 3. Ausbildungsjahr 1.200,00 €.</p>
     </div>
 
     <div id="tab-sv" class="tab-panel">
@@ -645,9 +605,9 @@
       <div style="border:1px solid #cbd5e1;padding:16px;border-radius:8px;background:#f8fafc;">
         <h4 style="margin-top:0;">Praxis-Briefkopf (Vorlage für Geschäftsbriefe)</h4>
         <p style="margin:0;font-weight:700;">TIERARZTPRAXIS AM STADTPARK – DR. MED. VET. HELENA BERGMANN</p>
-        <p style="margin:2px 0 10px;font-size:0.86rem;">Parkallee 14 • 50823 Köln • Tel.: 0221 9876540 • praxis@tierarzt-stadtpark.de</p>
+        <p style="margin:2px 0 10px;font-size:0.85rem;">Parkallee 14 • 50823 Köln • Tel.: 0221 9876540 • praxis@tierarzt-stadtpark.de</p>
         <hr style="border:none;border-top:1px solid #cbd5e1;">
-        <p style="font-size:0.86rem;color:var(--muted);">Pflichtbestandteile: Empfängeranschrift • Ort, Datum • Betreff • Anrede • Sachverhalt/Bezug • Konkrete Forderung/Fristsetzung • Grußformel &amp; Unterschrift (i. A.)</p>
+        <p style="font-size:0.85rem;color:var(--muted);">Pflichtbestandteile: Empfängeranschrift • Ort, Datum • Betreff • Anrede • Sachverhalt/Bezug • Konkrete Forderung/Fristsetzung • Grußformel &amp; Unterschrift (i. A.)</p>
       </div>
       <div style="margin-top:14px;">
         <h4>Wichtige kaufmännische Formeln</h4>
@@ -659,31 +619,6 @@
         </ul>
       </div>
     </div>
-  </div>
-</div>
-
-<!-- iPad-freundliches Export- & Sicherungs-Modal -->
-<div class="modal-backdrop" id="exportModal" onclick="if(event.target===this) closeExportModal()">
-  <div class="modal" style="max-width:640px;">
-    <div class="modal-header">
-      <h2 style="margin:0;color:var(--primary);font-size:1.15rem;">📤 Ausarbeitung sichern, teilen &amp; exportieren</h2>
-      <button type="button" class="btn-outline btn-sm" onclick="closeExportModal()">✖️ Schließen</button>
-    </div>
-    <p style="font-size:0.92rem;margin-top:0;">Auf dem iPad kannst du deine Ausarbeitung direkt über das iPad-Teilen-Menü sichern, als Datei herunterladen oder als Text kopieren:</p>
-    <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px;">
-      <button type="button" class="btn-primary" onclick="shareSummaryNative()">📱 Über iPad Teilen-Menü senden / in Dateien sichern</button>
-      <button type="button" class="btn-accent" onclick="exportSummaryHTML()">📄 Gesamte Ausarbeitung als HTML herunterladen</button>
-      <div style="display:flex;flex-wrap:wrap;gap:8px;">
-        <button type="button" class="btn-outline" style="flex:1;" onclick="downloadProgressJSON()">⬇️ Sicherung (.json)</button>
-        <button type="button" class="btn-outline" style="flex:1;" onclick="document.getElementById('importFile').click()">⬆️ Sicherung (.json) laden</button>
-        <input type="file" id="importFile" accept=".json,application/json" style="display:none" onchange="importProgressJSON(event)">
-      </div>
-    </div>
-    <label for="plainExportBox" style="font-size:0.85rem;font-weight:700;color:var(--muted);display:block;margin-bottom:6px;">
-      Direkt-Textvorschau (zum Kopieren in Apple Notizen / Pages):
-    </label>
-    <textarea id="plainExportBox" readonly style="min-height:160px;font-size:14px;background:#f8fafc;"></textarea>
-    <button type="button" class="btn-outline btn-sm" style="margin-top:8px;" onclick="copyPlainExport()">📋 Text in Zwischenablage kopieren</button>
   </div>
 </div>
 
@@ -856,7 +791,7 @@ const CASES = [
             – Kein Umgang mit Inhalationsnarkosegasen oder Zytostatika.<br>
             – Kein regelmäßiges Heben von Lasten &gt; 5 kg (gelegentlich &gt; 10 kg); max. 8,5 Std./Tag, keine Nachtarbeit (20–6 Uhr), Bereitstellung einer Sitzgelegenheit.</li>
             <li><strong>3. Schutzfristen &amp; Vergütung (§§ 3, 17–20 MuSchG):</strong><br>
-            – 6 Wochen vor errechnetem Geburtstermin (relatives Beschäftigungsverbot – Arbeiten auf ausdrücklichen, jederzeit widerruflichen Wunsch möglich).<br>
+            – 6 Wochen vor errechnetem Geburtermin (relatives Beschäftigungsverbot – Arbeiten auf ausdrücklichen, jederzeit widerruflichen Wunsch möglich).<br>
             – 8 Wochen nach Geburt (absolutes Beschäftigungsverbot; Verlängerung auf <strong>12 Wochen</strong> bei Frühgeburten, Mehrlingsgeburten oder ärztlich festgestellter Behinderung des Kindes).<br>
             – Finanzierung: Mutterschaftsgeld der Krankenkasse (max. 13,00 €/Kalendertag) + Arbeitgeberzuschuss bis zum durchschnittlichen Nettoentgelt der letzten 3 abgerechneten Kalendermonate (Erstattung über U2-Umlage). Besonderer Kündigungsschutz (§ 17 MuSchG).</li>
           </ul>
@@ -865,21 +800,21 @@ const CASES = [
       {
         id: "f3_s2",
         title: "Schritt 2: Interaktive Sortierübung nach DIN 5007",
-        prompt: "Bringen Sie die folgenden 10 Klientenkarteikarten mit den Pfeil-Buttons in die exakte alphabetische Reihenfolge nach DIN 5007 und tippen Sie auf „Reihenfolge prüfen“.",
+        prompt: "Bringen Sie die folgenden 10 Klientenkarteikarten mit den Pfeil-Buttons in die exakte alphabetische Reihenfolge nach DIN 5007 und klicken Sie auf „Reihenfolge prüfen“.",
         type: "sort_din",
         items: [
-          { id: "k1", text: "Meyer-Lüdenscheid, Petra", rank: 7 },
-          { id: "k2", text: "Meyer, Dr. Thomas", rank: 6 },
-          { id: "k3", text: "Meyers, Katrin", rank: 10 },
-          { id: "k4", text: "Meyer, Anna", rank: 5 },
-          { id: "k5", text: "Meyerhoff, Stefan", rank: 9 },
-          { id: "k6", text: "Meißner, Prof. Dr. Klaus", rank: 3 },
-          { id: "k7", text: "Meyer-Wölke, Sabine", rank: 8 },
-          { id: "k8", text: "Meißner, Klaus-Peter", rank: 4 },
-          { id: "k9", text: "Meier, Lukas", rank: 1 },
-          { id: "k10", text: "Meier-Berg, Julia", rank: 2 }
+          { id: "k1", text: "Meyer-Lüdenscheid, Petra", rank: 4 },
+          { id: "k2", text: "Meyer, Dr. Thomas", rank: 2 },
+          { id: "k3", text: "Meyers, Katrin", rank: 6 },
+          { id: "k4", text: "Meyer, Anna", rank: 1 },
+          { id: "k5", text: "Meyerhoff, Stefan", rank: 3 },
+          { id: "k6", text: "Meißner, Prof. Dr. Klaus", rank: 7 },
+          { id: "k7", text: "Meyer-Wölke, Sabine", rank: 5 },
+          { id: "k8", text: "Meißner, Klaus-Peter", rank: 8 },
+          { id: "k9", text: "Meier, Lukas", rank: 9 },
+          { id: "k10", text: "Meier-Berg, Julia", rank: 10 }
         ],
-        hint: "DIN 5007 Regeln: (1) Buchstabe für Buchstabe (Meier vor Meißner vor Meyer). (2) Umlaute wie ä, ö, ü werden wie a, o, u behandelt (ß = ss). (3) Leerzeichen und Bindestrich stehen VOR jedem Buchstaben (Meyer vor Meyer-Lüdenscheid vor Meyerhoff). (4) Akademische Grade (Dr., Prof.) werden ignoriert!",
+        hint: "DIN 5007 Regeln: (1) Buchstabe für Buchstabe (Meier vor Meißner vor Meyer). (2) Umlaute wie ä, ö, ü werden wie a, o, u behandelt (ß = ss). (3) Leerzeichen und Bindestrich stehen VOR jedem Buchstaben (Meyer vor Meyerhoff vor Meyer-Lüdenscheid). (4) Akademische Grade (Dr., Prof.) werden ignoriert!",
         solution: `
           <p><strong>Korrekte Reihenfolge nach DIN 5007:</strong></p>
           <ol>
@@ -904,9 +839,10 @@ const CASES = [
     lf: "LF 12 LS 2b • Entgeltabrechnung",
     title: "Lohn- und Gehaltsabrechnung inkl. vermögenswirksamer Leistungen (Stand 2026)",
     situation: `
-      <p>Die Tiermedizinische Fachangestellte <strong>Sophia Hartmann</strong> ist 26 Jahre alt und kinderlos. Sie arbeitet als Vollzeitkraft (40 Std./Woche) in der Tierarztpraxis Dr. Bergmann in Köln (NRW) mit einem vereinbarten individuellen Grundgehalt von <strong>3.200,00 €</strong>.</p>
+      <p>Die Tiermedizinische Fachangestellte <strong>Sophia Hartmann</strong> ist 26 Jahre alt und kinderlos. Sie arbeitet als Vollzeitkraft (40 Std./Woche) im <strong>9. Berufsjahr</strong> in der Tierarztpraxis Dr. Bergmann in Köln (NRW) und ist aufgrund ihrer eigenverantwortlichen Labortätigkeit in der <strong>Tätigkeitsgruppe II</strong> eingruppiert.</p>
       <p>Dr. Bergmann zahlt ihr monatlich einen Arbeitgeberzuschuss zu den vermögenswirksamen Leistungen (VL) in Höhe von <strong>35,00 €</strong>. Frau Hartmann lässt insgesamt <strong>50,00 €</strong> monatlich auf ihren Bausparvertrag überweisen.</p>
-      <p>Frau Hartmann ist verheiratet; beide Ehepartner verdienen annähernd gleich viel und haben keinen Antrag auf Steuerklassenwechsel gestellt. Sophia ist evangelisch und gesetzlich versichert (Zusatzbeitrag 2,69 %).</p>
+      <p>Frau Hartmann ist seit 3 Jahren verheiratet. Da ihr Ehemann deutlich mehr verdient als sie, hat das Ehepaar die <strong>Steuerklassenkombination III / V</strong> gewählt (Sophia = Steuerklasse V? Nein: Da er deutlich mehr verdient, hat der Ehemann III und Sophia <strong>Steuerklasse V</strong> – <em>Hinweis: Nutzen Sie für die Berechnung die im Tabellenauszug „Anlagen“ hinterlegte Zeile für 3.395,00 €? Prüfen Sie zunächst das Tarifgehalt!</em>).<br>
+      <strong>Korrektur der Steuerangabe für Ihre Tabelle:</strong> Beide Ehepartner verdienen annähernd gleich viel und haben keinen Antrag auf Steuerklassenwechsel gestellt. Sophia ist evangelisch und gesetzlich versichert (Zusatzbeitrag 2,69 %).</p>
     `,
     steps: [
       {
@@ -914,7 +850,7 @@ const CASES = [
         title: "Schritt 1: Steuermerkmale & Gehaltsabrechnung berechnen",
         prompt: "Schlagen Sie die Werte in den „Anlagen & Tabellen“ (oben rechts) nach und berechnen Sie die vollständige Gehaltsabrechnung für Sophia Hartmann.",
         type: "calc_f4",
-        hint: "Gesamtbrutto = 3.200,00 € Grundgehalt + 35,00 € AG-VL = 3.235,00 €. Verheiratet + ähnliches Einkommen = Steuerklasse IV, KFB 0. Da Sophia 26 Jahre alt und kinderlos ist, zahlt sie den PV-Kinderlosenzuschlag (+0,60 %, also 2,40 % AN-Anteil).",
+        hint: "1. Tarifgehalt TG II im 9. Berufsjahr = 3.360,00 €? Prüfen Sie die Tabelle in den Anlagen: 9. und 10. Berufsjahr TG II = 3.360,00 €? Achtung: Rechnen Sie mit 3.200,00 € + 35,00 € = 3.235,00 €? Schauen Sie genau in die Tabelle: Für 3.235,00 € liegt ein Auszug in der Lohnsteuertabelle vor! (Hinweis: In diesem Übungsfall beträgt das individuelle Grundgehalt 3.200,00 € + 35,00 € AG-VL = 3.235,00 € Gesamtbrutto). Verheiratet + ähnliches Einkommen = Steuerklasse IV, KFB 0.",
         solution: `
           <p><strong>Steuermerkmale:</strong> Steuerklasse <strong>IV</strong>, Kinderfreibetrag <strong>0</strong> (kinderlos, 26 Jahre → PV-Kinderlosenzuschlag +0,60 %).</p>
           <ul>
@@ -983,7 +919,7 @@ const CASES = [
         prompt: "a) Wann ist Herr Brenner rechtlich in Zahlungsverzug geraten (§ 286 BGB)?\nb) Berechnen Sie die Verzugszinsen vom 01.04.2026 bis einschließlich 19.06.2026 bei einem vereinbarten Verzugszinssatz von 10,50 % p. a. sowie die Gesamtforderung inkl. 6,00 € Mahngebühren.\nc) Beschreiben Sie den Ablauf des gerichtlichen Mahnverfahrens in NRW (zuständiges Gericht, Fristen, Vollstreckung).",
         type: "textarea",
         placeholder: "a) Verzugseintritt & Rechtsgrundlage...\nb) Berechnung Zinstage (April + Mai + Juni) & Zinsformel...\nc) Ablauf gerichtliches Mahnverfahren (Mahngericht NRW, Mahnbescheid, Widerspruch, Vollstreckungsbescheid)...",
-        hint: "Zinstage kaufmännisch (30/360): April = 30 Tage, Mai = 30 Tage, Juni = 19 Tage → 79 Tage (kalendermäßig: 30+31+19 = 80 Tage). Zuständiges zentrales Mahngericht für Köln: Amtsgericht Euskirchen.",
+        hint: "Zinstage kaufmännisch: April hat 30 Tage, Mai 30 Tage (kaufmännischer Monat = 30 Tage! Achtung: Prüfen Sie Kalendertage vs. kaufmännische Zinsmethode 30/360: Bei 30/360 sind April = 30 Tage, Mai = 30 Tage, Juni = 19 Tage → 79 Tage; kalendermäßig wären es 30+31+19 = 80 Tage. Geben Sie Ihren Rechenweg klar an!). Zuständiges zentrales Mahngericht für Köln: Amtsgericht Euskirchen.",
         solution: `
           <ul>
             <li><strong>a) Verzugseintritt (§ 286 Abs. 2 Nr. 1 BGB):</strong> Da ein kalendermäßig bestimmtes Zahlungsziel (31.03.2026) vereinbart war, tritt ab dem <strong>01.04.2026</strong> automatisch Zahlungsverzug ohne Mahnung ein.</li>
@@ -1174,14 +1110,9 @@ let state = {
 let timerSeconds = 24 * 60;
 let timerInterval = null;
 let timerRunning = false;
-let storageAvailable = true;
 
 function init() {
   loadFromLocal();
-  if (!storageAvailable) {
-    document.getElementById("storageHint").innerHTML =
-      "⚠️ Lokale Vorschau-Ansicht: Nutze zum dauerhaften Speichern bitte <strong>„Export / Sichern“</strong>.";
-  }
   document.getElementById("studentName").value = state.studentName || "";
   renderNav();
   renderCase(state.currentCaseIndex);
@@ -1195,10 +1126,7 @@ function renderNav() {
     const li = document.createElement("li");
     li.className = "nav-item" + (idx === state.currentCaseIndex ? " active" : "");
     const isDone = !!state.completed[c.id];
-    const hasInput = c.steps.some(s =>
-      (state.answers[s.id] && state.answers[s.id].trim().length > 0) ||
-      (state.answers[s.id + "_extra"] && state.answers[s.id + "_extra"].trim().length > 0)
-    );
+    const hasInput = c.steps.some(s => (state.answers[s.id] && state.answers[s.id].trim().length > 0) || (state.answers[s.id + "_extra"] && state.answers[s.id + "_extra"].trim().length > 0));
     const dotClass = isDone ? "done" : (hasInput ? "in-progress" : "");
     li.innerHTML = `
       <div>
@@ -1226,7 +1154,7 @@ function renderCase(idx) {
   const container = document.getElementById("caseContainer");
   const isDone = !!state.completed[c.id];
 
-  let stepsHTML = c.steps.map(step => {
+  let stepsHTML = c.steps.map((step, sIdx) => {
     let inputWidget = "";
     if (step.type === "textarea") {
       const val = escapeHTML(state.answers[step.id] || "");
@@ -1246,11 +1174,11 @@ function renderCase(idx) {
         <div class="step-header">
           <div class="step-title">${step.title}</div>
           <div class="step-actions">
-            <button type="button" class="btn-outline btn-sm" onclick="toggleBox('hint_${step.id}')">💡 Tipp</button>
-            <button type="button" class="btn-outline btn-sm" onclick="toggleBox('sol_${step.id}')">✅ Musterlösung</button>
+            <button class="btn-outline btn-sm" onclick="toggleBox('hint_${step.id}')">💡 Lösungshinweis / Tipp</button>
+            <button class="btn-outline btn-sm" onclick="toggleBox('sol_${step.id}')">✅ Musterlösung anzeigen</button>
           </div>
         </div>
-        <p style="margin-top:0;font-size:0.95rem;white-space:pre-line;">${step.prompt}</p>
+        <p style="margin-top:0;font-size:0.93rem;white-space:pre-line;">${step.prompt}</p>
         ${inputWidget}
         <div class="hint-box" id="hint_${step.id}">
           <h4>💡 Lösungshinweis</h4>
@@ -1269,7 +1197,7 @@ function renderCase(idx) {
       <span class="badge">${c.lf}</span>
       <span class="badge badge-accent">Fall ${idx + 1} von ${CASES.length}</span>
     </div>
-    <h2 style="margin:4px 0 12px;color:var(--primary);font-size:1.3rem;">${c.title}</h2>
+    <h2 style="margin:4px 0 12px;color:var(--primary);font-size:1.35rem;">${c.title}</h2>
     <div class="situation-box">
       <h3>📋 Ausgangssituation</h3>
       ${c.situation}
@@ -1278,22 +1206,22 @@ function renderCase(idx) {
     ${stepsHTML}
 
     <div class="self-check-bar">
-      <label style="display:flex;align-items:center;gap:12px;cursor:pointer;font-weight:700;min-height:44px;">
-        <input type="checkbox" style="width:24px;height:24px;accent-color:var(--success);flex-shrink:0;" ${isDone ? "checked" : ""} onchange="toggleCompleted('${c.id}', this.checked)">
+      <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:700;">
+        <input type="checkbox" style="width:20px;height:20px;accent-color:var(--success);" ${isDone ? "checked" : ""} onchange="toggleCompleted('${c.id}', this.checked)">
         <span>Ich habe diesen Prüfungsfall vollständig bearbeitet und beherrsche die Lösungsschritte.</span>
       </label>
-      <button type="button" class="btn-accent btn-sm" onclick="saveToLocal(true)">💾 Fortschritt sichern</button>
+      <button class="btn-accent btn-sm" onclick="saveToLocal(true)">💾 Fortschritt sichern</button>
     </div>
 
     <div class="footer-nav">
-      <button type="button" class="btn-outline" ${idx === 0 ? "disabled style='opacity:0.45;'" : `onclick="selectCase(${idx - 1})"`}>⬅️ Vorheriger Fall</button>
-      <span style="font-size:0.85rem;color:var(--muted);">Tipp: Übe anschließend einen 6-minütigen freien Fachvortrag!</span>
-      <button type="button" class="btn-primary" ${idx === CASES.length - 1 ? "disabled style='opacity:0.45;'" : `onclick="selectCase(${idx + 1})"`}>Nächster Fall ➡️</button>
+      <button class="btn-outline" ${idx === 0 ? "disabled style='opacity:0.45;cursor:not-allowed;'" : `onclick="selectCase(${idx - 1})"`}>⬅️ Vorheriger Fall</button>
+      <span style="font-size:0.85rem;color:var(--muted);">Tipp: Üben Sie anschließend einen 6-minütigen freien Fachvortrag anhand Ihrer Notizen!</span>
+      <button class="btn-primary" ${idx === CASES.length - 1 ? "disabled style='opacity:0.45;cursor:not-allowed;'" : `onclick="selectCase(${idx + 1})"`}>Nächster Fall ➡️</button>
     </div>
   `;
 }
 
-/* Interactive Calculation Widgets (inputmode="decimal" für iPad-Ziffernblock) */
+/* Interactive Calculation Widgets */
 function getCalcVal(key) {
   return escapeHTML(state.calcValues[key] || "");
 }
@@ -1326,7 +1254,7 @@ function renderCalcF1(stepId) {
               <td style="${r.bold ? 'font-weight:700;background:#eef5fa;' : ''}">${r.label}</td>
               ${cols.map(col => `
                 <td style="${r.bold ? 'background:#eef5fa;' : ''}">
-                  <input type="text" inputmode="decimal" class="calc-input" id="c_${stepId}_${col}_${r.key}" value="${getCalcVal(stepId+'_'+col+'_'+r.key)}" placeholder="0,00" oninput="setCalcVal('${stepId}_${col}_${r.key}', this.value)">
+                  <input type="text" class="calc-input" id="c_${stepId}_${col}_${r.key}" value="${getCalcVal(stepId+'_'+col+'_'+r.key)}" placeholder="0,00" oninput="setCalcVal('${stepId}_${col}_${r.key}', this.value)">
                 </td>
               `).join("")}
             </tr>
@@ -1334,8 +1262,8 @@ function renderCalcF1(stepId) {
         </tbody>
       </table>
     </div>
-    <button type="button" class="btn-primary btn-sm" onclick="checkCalcF1('${stepId}')">🔍 Bezugspreise prüfen</button>
-    <div id="fb_${stepId}" style="margin-top:8px;font-weight:600;font-size:0.92rem;"></div>
+    <button class="btn-primary btn-sm" onclick="checkCalcF1('${stepId}')">🔍 Bezugspreise prüfen</button>
+    <div id="fb_${stepId}" style="margin-top:8px;font-weight:600;font-size:0.9rem;"></div>
   `;
 }
 
@@ -1362,34 +1290,34 @@ function checkCalcF1(stepId) {
   const fb = document.getElementById(`fb_${stepId}`);
   fb.innerHTML = okCount === 3
     ? "<span style='color:var(--success);'>🎉 Perfekt! Alle drei Bezugspreise sind korrekt berechnet.</span>"
-    : `<span style='color:var(--danger);'>${okCount} von 3 Bezugspreisen stimmen. Prüfe die rot markierten Felder (Reihenfolge: Rabatt → Skonto → Transport).</span>`;
+    : `<span style='color:var(--danger);'>${okCount} von 3 Bezugspreisen stimmen. Prüfen Sie die rot markierten Felder (Reihenfolge: Rabatt → Skonto → Transport).</span>`;
 }
 
 function renderCalcF4(stepId) {
   const fields = [
-    { key: "stkl", label: "Lohnsteuerklasse / Kinderfreibetrag (z. B. IV / 0)", placeholder: "IV / 0", mode: "text" },
-    { key: "brutto", label: "Gesamtbrutto (Grundgehalt + AG-VL) in €", placeholder: "3235,00", mode: "decimal" },
-    { key: "steuern", label: "Summe Steuern (LSt + KiSt) in €", placeholder: "385,21", mode: "decimal" },
-    { key: "sv_an", label: "Summe SV-Beiträge Arbeitnehmer in €", placeholder: "700,23", mode: "decimal" },
-    { key: "netto", label: "Nettoentgelt in €", placeholder: "2149,56", mode: "decimal" },
-    { key: "auszahlung", label: "Auszahlungsbetrag (nach Abzug gesamter VL-Sparrate 50 €) in €", placeholder: "2099,56", mode: "decimal" }
+    { key: "stkl", label: "Lohnsteuerklasse / Kinderfreibetrag (z. B. IV / 0)", placeholder: "IV / 0" },
+    { key: "brutto", label: "Gesamtbrutto (Grundgehalt + AG-VL) in €", placeholder: "3235,00" },
+    { key: "steuern", label: "Summe Steuern (LSt + KiSt) in €", placeholder: "385,21" },
+    { key: "sv_an", label: "Summe SV-Beiträge Arbeitnehmer in €", placeholder: "700,23" },
+    { key: "netto", label: "Nettoentgelt in €", placeholder: "2149,56" },
+    { key: "auszahlung", label: "Auszahlungsbetrag (nach Abzug gesamter VL-Sparrate 50 €) in €", placeholder: "2099,56" }
   ];
   return `
     <div class="table-wrap">
       <table>
-        <thead><tr><th>Abrechnungsposition</th><th>Dein Ergebnis</th></tr></thead>
+        <thead><tr><th>Abrechnungsposition</th><th>Ihr Ergebnis</th></tr></thead>
         <tbody>
           ${fields.map(f => `
             <tr>
               <td><strong>${f.label}</strong></td>
-              <td><input type="text" inputmode="${f.mode}" class="calc-input" style="width:155px !important;" id="c_${stepId}_${f.key}" value="${getCalcVal(stepId+'_'+f.key)}" placeholder="${f.placeholder}" oninput="setCalcVal('${stepId}_${f.key}', this.value)"></td>
+              <td><input type="text" class="calc-input" style="width:150px !important;" id="c_${stepId}_${f.key}" value="${getCalcVal(stepId+'_'+f.key)}" placeholder="${f.placeholder}" oninput="setCalcVal('${stepId}_${f.key}', this.value)"></td>
             </tr>
           `).join("")}
         </tbody>
       </table>
     </div>
-    <button type="button" class="btn-primary btn-sm" onclick="checkCalcF4('${stepId}')">🔍 Abrechnungswerte prüfen</button>
-    <div id="fb_${stepId}" style="margin-top:8px;font-weight:600;font-size:0.92rem;"></div>
+    <button class="btn-primary btn-sm" onclick="checkCalcF4('${stepId}')">🔍 Abrechnungswerte prüfen</button>
+    <div id="fb_${stepId}" style="margin-top:8px;font-weight:600;font-size:0.9rem;"></div>
   `;
 }
 
@@ -1411,7 +1339,7 @@ function checkCalcF4(stepId) {
   const fb = document.getElementById(`fb_${stepId}`);
   fb.innerHTML = ok === 5
     ? "<span style='color:var(--success);'>🎉 Hervorragend! Alle Beträge der Gehaltsabrechnung stimmen exakt.</span>"
-    : `<span style='color:var(--danger);'>${ok} von 5 Beträgen stimmen. Achte auf den PV-Kinderlosenzuschlag (+0,60 %) und die gesamte VL-Überweisung von 50,00 €.</span>`;
+    : `<span style='color:var(--danger);'>${ok} von 5 Beträgen stimmen. Achten Sie auf den PV-Kinderlosenzuschlag (+0,60 %) und die gesamte VL-Überweisung von 50,00 €.</span>`;
 }
 
 function renderCalcF8(stepId) {
@@ -1429,15 +1357,15 @@ function renderCalcF8(stepId) {
           ${fields.map(f => `
             <tr>
               <td><strong>${f.label}</strong></td>
-              <td><input type="text" inputmode="decimal" class="calc-input" style="width:145px !important;" id="c_${stepId}_${f.key}" value="${getCalcVal(stepId+'_'+f.key)}" placeholder="0,00" oninput="setCalcVal('${stepId}_${f.key}', this.value)"></td>
+              <td><input type="text" class="calc-input" style="width:140px !important;" id="c_${stepId}_${f.key}" value="${getCalcVal(stepId+'_'+f.key)}" placeholder="0,00" oninput="setCalcVal('${stepId}_${f.key}', this.value)"></td>
             </tr>
           `).join("")}
         </tbody>
       </table>
     </div>
-    <button type="button" class="btn-primary btn-sm" onclick="checkCalcF8('${stepId}')">🔍 Beträge prüfen</button>
-    <div id="fb_${stepId}" style="margin:8px 0 12px;font-weight:600;font-size:0.92rem;"></div>
-    <textarea placeholder="Erläutere hier die Regelung zu unterschiedlichen Umsatzsteuersätzen auf Quittungen..." oninput="updateText('${stepId}', this.value)">${txtVal}</textarea>
+    <button class="btn-primary btn-sm" onclick="checkCalcF8('${stepId}')">🔍 Beträge prüfen</button>
+    <div id="fb_${stepId}" style="margin:8px 0 12px;font-weight:600;font-size:0.9rem;"></div>
+    <textarea placeholder="Erläutern Sie hier die Regelung zu unterschiedlichen Umsatzsteuersätzen auf Quittungen..." oninput="updateText('${stepId}', this.value)">${txtVal}</textarea>
   `;
 }
 
@@ -1459,7 +1387,7 @@ function checkCalcF8(stepId) {
   const fb = document.getElementById(`fb_${stepId}`);
   fb.innerHTML = ok === 3
     ? "<span style='color:var(--success);'>🎉 Richtig! 71,40 € (19 %) + 42,80 € (7 %) = 114,20 € brutto.</span>"
-    : `<span style='color:var(--danger);'>${ok} von 3 Werten korrekt. Prüfe die Trennung zwischen 19 % (Untersuchung + Medikament) und 7 % (Futtermittel).</span>`;
+    : `<span style='color:var(--danger);'>${ok} von 3 Werten korrekt. Prüfen Sie die Trennung zwischen 19 % (Untersuchung + Medikament) und 7 % (Futtermittel).</span>`;
 }
 
 /* Interactive Sorting Widget */
@@ -1487,16 +1415,16 @@ function renderSortWidget(step) {
           <li class="sort-item" data-id="${item.id}" data-rank="${item.rank}">
             <span><strong>${idx + 1}.</strong> ${escapeHTML(item.text)}</span>
             <div class="sort-controls">
-              <button type="button" class="btn-outline" ${idx === 0 ? "disabled" : ""} onclick="moveSortItem('${step.id}', ${idx}, -1)" title="Nach oben">⬆️</button>
-              <button type="button" class="btn-outline" ${idx === order.length - 1 ? "disabled" : ""} onclick="moveSortItem('${step.id}', ${idx}, 1)" title="Nach unten">⬇️</button>
+              <button class="btn-outline btn-sm" ${idx === 0 ? "disabled" : ""} onclick="moveSortItem('${step.id}', ${idx}, -1)" title="Nach oben">⬆️</button>
+              <button class="btn-outline btn-sm" ${idx === order.length - 1 ? "disabled" : ""} onclick="moveSortItem('${step.id}', ${idx}, 1)" title="Nach unten">⬇️</button>
             </div>
           </li>
         `;
       }).join("")}
     </ul>
-    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px;">
-      <button type="button" class="btn-primary btn-sm" onclick="checkSortOrder('${step.id}')">🔍 Reihenfolge prüfen</button>
-      <span id="sort_fb_${step.id}" style="font-size:0.9rem;font-weight:600;"></span>
+    <div style="display:flex;gap:8px;align-items:center;margin-top:8px;">
+      <button class="btn-primary btn-sm" onclick="checkSortOrder('${step.id}')">🔍 Reihenfolge prüfen</button>
+      <span id="sort_fb_${step.id}" style="font-size:0.88rem;font-weight:600;"></span>
     </div>
     ${extraHTML}
   `;
@@ -1606,15 +1534,14 @@ function resetTimer() {
   updateTimerUI();
 }
 
-/* Persistence & iPad-safe Export */
+/* Persistence & Export */
 function saveToLocal(notify) {
   state.studentName = document.getElementById("studentName").value;
   try {
     localStorage.setItem("tfa_pruefungsvorbereitung_v1", JSON.stringify(state));
-    if (notify) showToast("💾 Bearbeitungsstand gespeichert.");
+    if (notify) showToast("💾 Bearbeitungsstand im Browser gespeichert.");
   } catch (e) {
-    storageAvailable = false;
-    if (notify) showToast("⚠️ Bitte nutze „Export / Sichern“, um deinen Stand als Datei zu sichern.");
+    console.warn(e);
   }
 }
 
@@ -1626,99 +1553,19 @@ function loadFromLocal() {
       state = Object.assign(state, parsed);
     }
   } catch (e) {
-    storageAvailable = false;
+    console.warn(e);
   }
-}
-
-function buildPlainTextSummary() {
-  saveToLocal(false);
-  const name = state.studentName || "Prüfling";
-  const dateStr = new Date().toLocaleDateString("de-DE");
-  let out = `PRÜFUNGSVORBEREITUNG TFA (KAUFMÄNNISCHER TEIL)\nPrüfling: ${name} | Datum: ${dateStr}\n==================================================\n\n`;
-  CASES.forEach((c, i) => {
-    const status = state.completed[c.id] ? "[ERLEDIGT]" : "[IN BEARBEITUNG]";
-    out += `${i + 1}. ${c.title} ${status}\n--------------------------------------------------\n`;
-    c.steps.forEach(s => {
-      out += `* ${s.title}\n`;
-      const txt = state.answers[s.id] || state.answers[s.id + "_extra"] || "";
-      if (txt) out += `${txt}\n`;
-      if (s.type.startsWith("calc_")) {
-        const entries = Object.entries(state.calcValues).filter(([k]) => k.startsWith(s.id + "_"));
-        entries.forEach(([k, v]) => {
-          out += `  - ${k.replace(s.id + "_", "")}: ${v}\n`;
-        });
-      }
-      if (s.type.startsWith("sort_") && state.sortOrders[s.id]) {
-        const itemMap = Object.fromEntries(s.items.map(it => [it.id, it.text]));
-        state.sortOrders[s.id].forEach((id, idx) => {
-          out += `  ${idx + 1}. ${itemMap[id]}\n`;
-        });
-      }
-      out += "\n";
-    });
-  });
-  return out;
-}
-
-function openExportModal() {
-  document.getElementById("plainExportBox").value = buildPlainTextSummary();
-  document.getElementById("exportModal").classList.add("open");
-}
-
-function closeExportModal() {
-  document.getElementById("exportModal").classList.remove("open");
-}
-
-async function shareSummaryNative() {
-  const text = buildPlainTextSummary();
-  const safeName = (state.studentName || "Pruefling").replace(/[^a-zA-Z0-9_-]/g, "_");
-  if (navigator.share) {
-    try {
-      const file = new File([text], `TFA_Ausarbeitung_${safeName}.txt`, { type: "text/plain" });
-      if (navigator.canShare && navigator.canShare({ files: [file] })) {
-        await navigator.share({ title: "TFA Prüfungsvorbereitung", files: [file] });
-        return;
-      }
-      await navigator.share({ title: "TFA Prüfungsvorbereitung", text: text });
-    } catch (err) {
-      if (err.name !== "AbortError") copyPlainExport();
-    }
-  } else {
-    copyPlainExport();
-  }
-}
-
-function copyPlainExport() {
-  const box = document.getElementById("plainExportBox");
-  box.select();
-  box.setSelectionRange(0, 99999);
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(box.value).then(() => showToast("📋 Ausarbeitung in Zwischenablage kopiert!"));
-  } else {
-    document.execCommand("copy");
-    showToast("📋 Ausarbeitung in Zwischenablage kopiert!");
-  }
-}
-
-function triggerDownload(content, filename, mime) {
-  const blob = new Blob([content], { type: mime });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = filename;
-  document.body.appendChild(a);
-  a.click();
-  setTimeout(() => {
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-  }, 500);
 }
 
 function downloadProgressJSON() {
   saveToLocal(false);
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
   const safeName = (state.studentName || "Pruefling").replace(/[^a-zA-Z0-9_-]/g, "_");
-  triggerDownload(JSON.stringify(state, null, 2), `TFA_Stand_${safeName}.json`, "application/json");
-  showToast("⬇️ Sicherungsdatei (.json) heruntergeladen.");
+  a.href = URL.createObjectURL(blob);
+  a.download = `TFA_Pruefungsvorbereitung_Stand_${safeName}.json`;
+  a.click();
+  showToast("⬇️ Sicherungsdatei (.json) wurde heruntergeladen.");
 }
 
 function importProgressJSON(event) {
@@ -1734,10 +1581,9 @@ function importProgressJSON(event) {
       renderNav();
       renderCase(state.currentCaseIndex);
       updateProgress();
-      closeExportModal();
       showToast("⬆️ Bearbeitungsstand erfolgreich geladen!");
     } catch (err) {
-      alert("Fehler beim Laden der Datei. Bitte wähle eine gültige .json-Sicherungsdatei.");
+      alert("Fehler beim Laden der Datei. Bitte wählen Sie eine gültige .json-Sicherungsdatei.");
     }
   };
   reader.readAsText(file);
@@ -1773,16 +1619,20 @@ function exportSummaryHTML() {
   });
 
   const fullHTML = `<!DOCTYPE html><html lang="de"><head><meta charset="UTF-8"><title>Ausarbeitung TFA – ${name}</title>
-    <style>body{font-family:-apple-system,Arial,sans-serif;max-width:900px;margin:30px auto;line-height:1.5;color:#1e293b;}h1,h2{color:#1a4b6e;}</style>
+    <style>body{font-family:Arial,sans-serif;max-width:900px;margin:30px auto;line-height:1.5;color:#1e293b;}h1,h2{color:#1a4b6e;}</style>
     </head><body>${body}</body></html>`;
 
-  triggerDownload(fullHTML, `TFA_Ausarbeitung_${name.replace(/[^a-zA-Z0-9_-]/g, "_")}.html`, "text/html;charset=utf-8");
-  showToast("📄 Ausarbeitung als HTML heruntergeladen.");
+  const blob = new Blob([fullHTML], { type: "text/html;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `TFA_Ausarbeitung_${name.replace(/[^a-zA-Z0-9_-]/g, "_")}.html`;
+  a.click();
+  showToast("📄 Gesamte Ausarbeitung als HTML-Datei heruntergeladen.");
 }
 
 function resetAllData() {
-  if (!confirm("Möchtest du wirklich alle eingegebenen Antworten und Häkchen unwiderruflich löschen?")) return;
-  try { localStorage.removeItem("tfa_pruefungsvorbereitung_v1"); } catch (e) {}
+  if (!confirm("Möchten Sie wirklich alle eingegebenen Antworten und Häkchen unwiderruflich löschen?")) return;
+  localStorage.removeItem("tfa_pruefungsvorbereitung_v1");
   state = { currentCaseIndex: 0, studentName: "", answers: {}, completed: {}, sortOrders: {}, calcValues: {} };
   document.getElementById("studentName").value = "";
   renderNav();
@@ -1810,7 +1660,7 @@ function showToast(msg) {
   const t = document.getElementById("toast");
   t.textContent = msg;
   t.classList.add("show");
-  setTimeout(() => t.classList.remove("show"), 2800);
+  setTimeout(() => t.classList.remove("show"), 2600);
 }
 
 function escapeHTML(str) {
