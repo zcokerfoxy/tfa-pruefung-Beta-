@@ -1,0 +1,1823 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TFA Prüfung">
+<title>Interaktive Prüfungsvorbereitung – Praktische Prüfung TFA (Kaufmännischer Teil)</title>
+<style>
+  :root {
+    --primary: #1a4b6e;
+    --primary-light: #2b6c9b;
+    --primary-bg: #eef5fa;
+    --accent: #0d9488;
+    --accent-bg: #e6f7f5;
+    --warn: #d97706;
+    --warn-bg: #fef3c7;
+    --danger: #dc2626;
+    --danger-bg: #fee2e2;
+    --success: #16a34a;
+    --success-bg: #dcfce7;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #cbd5e1;
+    --card: #ffffff;
+    --bg: #f1f5f9;
+    --radius: 12px;
+    --shadow: 0 4px 14px rgba(15, 23, 42, 0.07);
+  }
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: rgba(26, 75, 110, 0.15);
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  header {
+    background: linear-gradient(135deg, var(--primary) 0%, #10324a 100%);
+    color: #fff;
+    padding: calc(14px + env(safe-area-inset-top)) 20px 14px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.18);
+  }
+  .header-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand h1 {
+    margin: 0;
+    font-size: 1.18rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .brand p {
+    margin: 2px 0 0;
+    font-size: 0.82rem;
+    opacity: 0.9;
+  }
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  button {
+    font-family: inherit;
+    font-size: 0.92rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 15px;
+    min-height: 44px; /* Apple HIG Touch-Ziel */
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: background 0.15s ease, transform 0.1s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    -webkit-appearance: none;
+  }
+  button:active { transform: scale(0.98); }
+  .btn-light { background: rgba(255,255,255,0.18); color: #fff; border: 1px solid rgba(255,255,255,0.32); }
+  .btn-light:active { background: rgba(255,255,255,0.3); }
+  .btn-accent { background: var(--accent); color: #fff; }
+  .btn-accent:active { background: #0f766e; }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:active { background: var(--primary-light); }
+  .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--border); }
+  .btn-outline:active { background: var(--primary-bg); border-color: var(--primary); }
+  .btn-sm { padding: 8px 12px; min-height: 40px; font-size: 0.86rem; }
+
+  .container {
+    max-width: 1280px;
+    margin: 18px auto;
+    padding: 0 18px 60px;
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+  /* iPad Hochformat & kleinere Screens */
+  @media (max-width: 1024px) {
+    .container { grid-template-columns: 1fr; }
+    header { position: static; }
+  }
+
+  /* Sidebar */
+  .sidebar {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 18px;
+    position: sticky;
+    top: 96px;
+  }
+  @media (max-width: 1024px) {
+    .sidebar { position: static; }
+  }
+  .sidebar h2 {
+    font-size: 0.92rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    margin: 0 0 12px;
+  }
+  .progress-box {
+    background: var(--primary-bg);
+    padding: 12px;
+    border-radius: 10px;
+    margin-bottom: 14px;
+  }
+  .progress-bar-bg {
+    width: 100%;
+    height: 10px;
+    background: #cbd5e1;
+    border-radius: 99px;
+    overflow: hidden;
+    margin: 6px 0;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: var(--accent);
+    width: 0%;
+    transition: width 0.3s ease;
+  }
+  .nav-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  @media (max-width: 1024px) {
+    .nav-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 8px;
+    }
+  }
+  .nav-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 14px;
+    min-height: 48px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    cursor: pointer;
+    touch-action: manipulation;
+    font-size: 0.92rem;
+    background: #f8fafc;
+  }
+  .nav-item.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+    font-weight: 600;
+  }
+  .nav-item.active .nav-sub { color: rgba(255,255,255,0.85); }
+  .nav-title { display: block; font-weight: 600; }
+  .nav-sub { display: block; font-size: 0.78rem; color: var(--muted); }
+  .status-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    background: #cbd5e1;
+    margin-left: 8px;
+  }
+  .status-dot.in-progress { background: var(--warn); }
+  .status-dot.done { background: var(--success); }
+
+  /* Main Area */
+  .main-col { display: flex; flex-direction: column; gap: 18px; }
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 22px;
+  }
+
+  /* Timer Banner */
+  .timer-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    background: var(--card);
+    border-left: 6px solid var(--primary);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 14px 18px;
+  }
+  .timer-bar.warning { border-left-color: var(--warn); background: #fffbeb; }
+  .timer-bar.expired { border-left-color: var(--danger); background: #fef2f2; }
+  .timer-display {
+    font-size: 1.85rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    color: var(--primary);
+  }
+  .timer-bar.warning .timer-display { color: var(--warn); }
+  .timer-bar.expired .timer-display { color: var(--danger); }
+
+  .badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 99px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    background: var(--primary-bg);
+    color: var(--primary);
+  }
+  .badge-accent { background: var(--accent-bg); color: var(--accent); }
+
+  .situation-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 16px;
+    margin: 14px 0;
+  }
+  .situation-box h3 { margin-top: 0; color: var(--primary); }
+
+  /* Data Tables mit flüssigem iPad-Touch-Scroll */
+  .table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 14px 0;
+    border-radius: 8px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+  th, td {
+    border: 1px solid #cbd5e1;
+    padding: 10px 10px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: var(--primary);
+    color: #fff;
+    font-weight: 600;
+  }
+  tr:nth-child(even) td { background: #f8fafc; }
+
+  /* Task Steps */
+  .step-card {
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 18px;
+    background: #fff;
+  }
+  .step-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #f1f5f9;
+  }
+  .step-title {
+    font-weight: 700;
+    font-size: 1.04rem;
+    color: var(--primary);
+  }
+  .step-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  /* Mindestens 16px Schriftgröße verhindert automatisches Heranzoomen in iPadOS Safari! */
+  textarea, input[type="text"], input[type="number"], select {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 16px;
+    background: #fff;
+    color: var(--text);
+    -webkit-appearance: none;
+  }
+  textarea { min-height: 130px; resize: vertical; }
+  textarea:focus, input:focus, select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(26, 75, 110, 0.16);
+  }
+  .calc-input {
+    width: 125px !important;
+    text-align: right;
+    padding: 8px 10px !important;
+    font-size: 16px !important;
+  }
+
+  /* Collapsible Hint & Solution Boxes */
+  .hint-box, .solution-box {
+    margin-top: 12px;
+    padding: 14px 16px;
+    border-radius: 9px;
+    display: none;
+    font-size: 0.94rem;
+  }
+  .hint-box.open {
+    display: block;
+    background: var(--warn-bg);
+    border-left: 4px solid var(--warn);
+    color: #78350f;
+  }
+  .solution-box.open {
+    display: block;
+    background: var(--accent-bg);
+    border-left: 4px solid var(--accent);
+    color: #134e4a;
+  }
+  .hint-box h4, .solution-box h4 { margin: 0 0 6px; font-size: 0.98rem; }
+
+  /* Interactive Sortable List */
+  .sort-list {
+    list-style: none;
+    padding: 0;
+    margin: 10px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .sort-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 10px 12px;
+    gap: 10px;
+  }
+  .sort-item.correct { background: var(--success-bg); border-color: var(--success); }
+  .sort-item.wrong { background: var(--danger-bg); border-color: var(--danger); }
+  .sort-controls { display: flex; gap: 8px; flex-shrink: 0; }
+  .sort-controls button { min-width: 44px; min-height: 44px; padding: 8px; }
+
+  /* Self-check & Navigation Footer */
+  .self-check-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: #f8fafc;
+    padding: 14px 16px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    margin-top: 18px;
+  }
+  .footer-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid #e2e8f0;
+  }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.6);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 200;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: #fff;
+    border-radius: var(--radius);
+    max-width: 960px;
+    width: 100%;
+    max-height: 88vh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+  }
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    gap: 10px;
+  }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .tab-btn { background: #e2e8f0; color: var(--text); }
+  .tab-btn.active { background: var(--primary); color: #fff; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* Toast notification */
+  .toast {
+    position: fixed;
+    bottom: calc(20px + env(safe-area-inset-bottom));
+    right: 20px;
+    left: 20px;
+    max-width: 460px;
+    margin: 0 auto;
+    text-align: center;
+    background: #1e293b;
+    color: #fff;
+    padding: 12px 18px;
+    border-radius: 10px;
+    font-size: 0.92rem;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s;
+    z-index: 300;
+  }
+  .toast.show { opacity: 1; }
+
+  @media print {
+    header, .sidebar, .timer-bar, .step-actions, .footer-nav, .toolbar { display: none !important; }
+    .container { display: block; }
+    .card { box-shadow: none; border: 1px solid #ccc; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <h1>🐾 Prüfungsvorbereitung TFA (Kaufmännischer Teil)</h1>
+      <p>iPad- &amp; Web-Simulation mit 24-Minuten-Timer, Lösungshinweisen &amp; Export</p>
+    </div>
+    <div class="toolbar">
+      <button type="button" class="btn-light" onclick="openAnlagenModal()">📚 Anlagen &amp; Tabellen</button>
+      <button type="button" class="btn-light" onclick="saveToLocal(true)">💾 Speichern</button>
+      <button type="button" class="btn-accent" onclick="openExportModal()">📤 Export / Sichern</button>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <aside class="sidebar">
+    <h2>Prüfungsfälle (Variationen)</h2>
+    <div class="progress-box">
+      <div style="display:flex;justify-content:space-between;font-size:0.86rem;font-weight:700;">
+        <span>Bearbeitungsstand</span>
+        <span id="progressText">0 / 8 erledigt</span>
+      </div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progressBar"></div>
+      </div>
+      <div id="storageHint" style="font-size:0.78rem;color:var(--muted);margin-top:4px;">
+        Eingaben werden automatisch zwischengespeichert.
+      </div>
+    </div>
+
+    <div style="margin-bottom:14px;">
+      <label for="studentName" style="font-size:0.84rem;font-weight:700;color:var(--muted);display:block;margin-bottom:4px;">Name des Prüflings (für Export):</label>
+      <input type="text" id="studentName" placeholder="Vor- und Nachname..." oninput="saveToLocal(false)">
+    </div>
+
+    <ul class="nav-list" id="navList"></ul>
+
+    <div style="margin-top:16px;padding-top:12px;border-top:1px solid #e2e8f0;display:flex;flex-direction:column;gap:8px;">
+      <button type="button" class="btn-outline btn-sm" onclick="window.print()">🖨️ Aktuellen Fall drucken / PDF</button>
+      <button type="button" class="btn-outline btn-sm" style="color:var(--danger);border-color:#fecaca;" onclick="resetAllData()">🗑️ Alle Eingaben zurücksetzen</button>
+    </div>
+  </aside>
+
+  <main class="main-col">
+    <!-- 24-Minuten Timer -->
+    <div class="timer-bar" id="timerBar">
+      <div>
+        <div style="font-size:0.8rem;font-weight:700;text-transform:uppercase;color:var(--muted);">
+          ⏱️ Vorbereitungszeit (24:00 Min. + 6 Min. Fachgespräch)
+        </div>
+        <div class="timer-display" id="timerDisplay">24:00</div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <button type="button" class="btn-primary" id="timerStartBtn" onclick="toggleTimer()">▶️ Timer starten</button>
+        <button type="button" class="btn-outline" onclick="resetTimer()">🔄 Auf 24:00</button>
+      </div>
+    </div>
+
+    <!-- Aktiver Fall -->
+    <div class="card" id="caseContainer"></div>
+  </main>
+</div>
+
+<!-- Modal für Anlagen -->
+<div class="modal-backdrop" id="anlagenModal" onclick="if(event.target===this) closeAnlagenModal()">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 style="margin:0;color:var(--primary);font-size:1.15rem;">📚 Arbeitsgrundlagen &amp; Tabellen</h2>
+      <button type="button" class="btn-outline btn-sm" onclick="closeAnlagenModal()">✖️ Schließen</button>
+    </div>
+    <div class="tabs">
+      <button type="button" class="tab-btn active" onclick="switchTab(event, 'tab-gtv')">1. Gehaltstarifvertrag</button>
+      <button type="button" class="tab-btn" onclick="switchTab(event, 'tab-sv')">2. Sozialversicherung (2026)</button>
+      <button type="button" class="tab-btn" onclick="switchTab(event, 'tab-lst')">3. Lohnsteuer (2026)</button>
+      <button type="button" class="tab-btn" onclick="switchTab(event, 'tab-brief')">4. Briefkopf &amp; Formeln</button>
+    </div>
+
+    <div id="tab-gtv" class="tab-panel active">
+      <p><strong>Auszug aus dem Gehaltstarifvertrag für Tiermedizinische Fachangestellte (Vollzeit 40 Std./Woche, in Euro):</strong></p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Berufsjahre</th>
+              <th>Tätigkeitsgruppe I</th>
+              <th>Tätigkeitsgruppe II (+12 %)</th>
+              <th>Tätigkeitsgruppe III (+22 %)</th>
+              <th>Tätigkeitsgruppe IV (+32 %)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1. und 2. Berufsjahr</td><td>2.723,00 €</td><td>3.049,76 €</td><td>3.322,06 €</td><td>3.594,36 €</td></tr>
+            <tr><td>3. und 4. Berufsjahr</td><td>2.791,00 €</td><td>3.125,92 €</td><td>3.405,02 €</td><td>3.684,12 €</td></tr>
+            <tr><td>5. und 6. Berufsjahr</td><td>2.861,00 €</td><td>3.204,32 €</td><td>3.490,42 €</td><td>3.776,52 €</td></tr>
+            <tr><td>7. und 8. Berufsjahr</td><td>2.931,00 €</td><td>3.282,72 €</td><td>3.575,82 €</td><td>3.868,92 €</td></tr>
+            <tr><td>9. und 10. Berufsjahr</td><td>3.000,00 €</td><td>3.360,00 €</td><td>3.660,00 €</td><td>3.960,00 €</td></tr>
+            <tr><td>11. und 12. Berufsjahr</td><td>3.067,50 €</td><td>3.435,60 €</td><td>3.742,35 €</td><td>4.049,10 €</td></tr>
+            <tr><td>13. und 14. Berufsjahr</td><td>3.137,00 €</td><td>3.513,44 €</td><td>3.827,14 €</td><td>4.140,84 €</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:0.86rem;color:var(--muted);">Ausbildungsvergütung: 1. Ausbildungsjahr 1.000,00 € | 2. Ausbildungsjahr 1.100,00 € | 3. Ausbildungsjahr 1.200,00 €.</p>
+    </div>
+
+    <div id="tab-sv" class="tab-panel">
+      <p><strong>Übersicht Sozialversicherungsbeiträge (Stand 2026):</strong></p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Versicherungszweig</th>
+              <th>Gesamtbeitrag</th>
+              <th>Arbeitnehmer-Anteil (AN)</th>
+              <th>Arbeitgeber-Anteil (AG)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Rentenversicherung (RV)</td><td>18,60 %</td><td>9,30 %</td><td>9,30 %</td></tr>
+            <tr><td>Arbeitslosenversicherung (AV)</td><td>2,60 %</td><td>1,30 %</td><td>1,30 %</td></tr>
+            <tr><td>Krankenversicherung (KV) – allgemeiner Satz</td><td>14,60 %</td><td>7,30 %</td><td>7,30 %</td></tr>
+            <tr><td>Zusatzbeitrag KV (Beispielkasse 2026)</td><td>2,69 %</td><td>1,345 %</td><td>1,345 %</td></tr>
+            <tr><td>Pflegeversicherung (PV) – mit 1 Kind</td><td>3,60 %</td><td>1,80 %</td><td>1,80 %</td></tr>
+            <tr><td>Pflegeversicherung (PV) – Kinderlose (ab 23 J.)</td><td>4,20 %</td><td>2,40 % (inkl. 0,60 % Zuschlag)</td><td>1,80 %</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>Hinweis:</strong> Kirchensteuersatz in Nordrhein-Westfalen (NRW) = <strong>9 %</strong> der Lohnsteuer.</p>
+    </div>
+
+    <div id="tab-lst" class="tab-panel">
+      <p><strong>Auszug aus der Monatslohnsteuertabelle 2026 (Allgemeine Tabelle, NRW 9 % KiSt, Zusatzbeitrag 2,69 %):</strong></p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Monatsbrutto ab €</th>
+              <th>StKl</th>
+              <th>Lohnsteuer (€)</th>
+              <th>SolZ (€)</th>
+              <th>KiSt (KFB 0)</th>
+              <th>KiSt (KFB 0,5)</th>
+              <th>KiSt (KFB 1,0)</th>
+              <th>KiSt (KFB 2,0)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td rowspan="4"><strong>2.895,00 €</strong></td><td>1</td><td>275,91</td><td>—</td><td>24,83</td><td>15,28</td><td>6,41</td><td>—</td></tr>
+            <tr><td>2</td><td>182,58</td><td>—</td><td>16,43</td><td>7,42</td><td>0,45</td><td>—</td></tr>
+            <tr><td>3</td><td>23,16</td><td>—</td><td>2,08</td><td>—</td><td>—</td><td>—</td></tr>
+            <tr><td>4</td><td>275,91</td><td>—</td><td>24,83</td><td>15,28</td><td>6,41</td><td>—</td></tr>
+
+            <tr><td rowspan="4"><strong>3.035,00 €</strong></td><td>1</td><td>306,83</td><td>—</td><td>27,61</td><td>17,85</td><td>8,68</td><td>—</td></tr>
+            <tr><td>2</td><td>211,75</td><td>—</td><td>19,05</td><td>9,79</td><td>1,92</td><td>—</td></tr>
+            <tr><td>3</td><td>45,83</td><td>—</td><td>4,12</td><td>—</td><td>—</td><td>—</td></tr>
+            <tr><td>4</td><td>306,83</td><td>—</td><td>27,61</td><td>17,85</td><td>8,68</td><td>—</td></tr>
+
+            <tr><td rowspan="4"><strong>3.235,00 €</strong></td><td>1</td><td>353,41</td><td>—</td><td>31,80</td><td>21,76</td><td>12,26</td><td>0,51</td></tr>
+            <tr><td>2</td><td>255,58</td><td>—</td><td>23,00</td><td>13,44</td><td>4,95</td><td>—</td></tr>
+            <tr><td>3</td><td>80,50</td><td>—</td><td>7,24</td><td>—</td><td>—</td><td>—</td></tr>
+            <tr><td>4</td><td>353,41</td><td>—</td><td>31,80</td><td>21,76</td><td>12,26</td><td>0,51</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="tab-brief" class="tab-panel">
+      <div style="border:1px solid #cbd5e1;padding:16px;border-radius:8px;background:#f8fafc;">
+        <h4 style="margin-top:0;">Praxis-Briefkopf (Vorlage für Geschäftsbriefe)</h4>
+        <p style="margin:0;font-weight:700;">TIERARZTPRAXIS AM STADTPARK – DR. MED. VET. HELENA BERGMANN</p>
+        <p style="margin:2px 0 10px;font-size:0.86rem;">Parkallee 14 • 50823 Köln • Tel.: 0221 9876540 • praxis@tierarzt-stadtpark.de</p>
+        <hr style="border:none;border-top:1px solid #cbd5e1;">
+        <p style="font-size:0.86rem;color:var(--muted);">Pflichtbestandteile: Empfängeranschrift • Ort, Datum • Betreff • Anrede • Sachverhalt/Bezug • Konkrete Forderung/Fristsetzung • Grußformel &amp; Unterschrift (i. A.)</p>
+      </div>
+      <div style="margin-top:14px;">
+        <h4>Wichtige kaufmännische Formeln</h4>
+        <ul>
+          <li><strong>Bezugskalkulation:</strong> Listenpreis − Rabatt = Zieleinkaufspreis − Skonto = Bareinkaufspreis + Bezugskosten = <strong>Bezugspreis (netto)</strong></li>
+          <li><strong>Multifaktorenanalyse:</strong> Wertung = <code>(Punktzahl × Gewichtung in %) ÷ 100</code></li>
+          <li><strong>Verzugszinsen (kaufmännische Zinsformel):</strong> <code>Zinsen = (Rechnungsbetrag × Zinssatz × Verzugstage) ÷ (100 × 360)</code></li>
+          <li><strong>Brutto / Netto:</strong> Brutto = Netto × 1,19 (bzw. 1,07) | Netto = Brutto ÷ 1,19 (bzw. 1,07)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- iPad-freundliches Export- & Sicherungs-Modal -->
+<div class="modal-backdrop" id="exportModal" onclick="if(event.target===this) closeExportModal()">
+  <div class="modal" style="max-width:640px;">
+    <div class="modal-header">
+      <h2 style="margin:0;color:var(--primary);font-size:1.15rem;">📤 Ausarbeitung sichern, teilen &amp; exportieren</h2>
+      <button type="button" class="btn-outline btn-sm" onclick="closeExportModal()">✖️ Schließen</button>
+    </div>
+    <p style="font-size:0.92rem;margin-top:0;">Auf dem iPad kannst du deine Ausarbeitung direkt über das iPad-Teilen-Menü sichern, als Datei herunterladen oder als Text kopieren:</p>
+    <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px;">
+      <button type="button" class="btn-primary" onclick="shareSummaryNative()">📱 Über iPad Teilen-Menü senden / in Dateien sichern</button>
+      <button type="button" class="btn-accent" onclick="exportSummaryHTML()">📄 Gesamte Ausarbeitung als HTML herunterladen</button>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <button type="button" class="btn-outline" style="flex:1;" onclick="downloadProgressJSON()">⬇️ Sicherung (.json)</button>
+        <button type="button" class="btn-outline" style="flex:1;" onclick="document.getElementById('importFile').click()">⬆️ Sicherung (.json) laden</button>
+        <input type="file" id="importFile" accept=".json,application/json" style="display:none" onchange="importProgressJSON(event)">
+      </div>
+    </div>
+    <label for="plainExportBox" style="font-size:0.85rem;font-weight:700;color:var(--muted);display:block;margin-bottom:6px;">
+      Direkt-Textvorschau (zum Kopieren in Apple Notizen / Pages):
+    </label>
+    <textarea id="plainExportBox" readonly style="min-height:160px;font-size:14px;background:#f8fafc;"></textarea>
+    <button type="button" class="btn-outline btn-sm" style="margin-top:8px;" onclick="copyPlainExport()">📋 Text in Zwischenablage kopieren</button>
+  </div>
+</div>
+
+<div class="toast" id="toast">Gespeichert!</div>
+
+<script>
+const CASES = [
+  {
+    id: "fall1",
+    shortTitle: "Fall 1: Angebotsvergleich",
+    lf: "LF 5 LS 1 • Beschaffung & Bewertung",
+    title: "Investition in ein digitales Ultraschallsystem (Angebotsvergleich & Multifaktorenanalyse)",
+    situation: `
+      <p>Sie arbeiten als Tiermedizinische Fachangestellte in der <strong>Kleintierpraxis Dr. med. vet. Lukas Lindner</strong> (Lindenweg 18, 50931 Köln). Aufgrund steigender Patientenzahlen möchte Dr. Lindner ein modernes Farbdoppler-Ultraschallgerät anschaffen, um kardiologische und abdominale Untersuchungen direkt in der Praxis durchführen zu können.</p>
+      <p>Nach einer Bezugsquellenermittlung liegen drei Angebote vor. Dr. Lindner bittet Sie, die Angebote kaufmännisch und qualitativ auszuwerten und für die heutige Teambesprechung eine begründete Empfehlung vorzubereiten:</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Merkmal</th>
+              <th>Angebot A: VetSono GmbH (Bonn)</th>
+              <th>Angebot B: MediTier AG (München)</th>
+              <th>Angebot C: SonoPrax KG (Düsseldorf)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Gerätemodell</strong></td><td>VetSono Pro X3</td><td>UltraScan 9000</td><td>PraxDoppler V2</td></tr>
+            <tr><td><strong>Listenpreis (netto)</strong></td><td>24.000,00 €</td><td>25.500,00 €</td><td>23.200,00 €</td></tr>
+            <tr><td><strong>Rabatt</strong></td><td>5 % Neukundenrabatt</td><td>8 % Messerabatt</td><td>kein Rabatt</td></tr>
+            <tr><td><strong>Zahlungsbedingungen</strong></td><td>10 Tage 2 % Skonto, 30 Tage netto</td><td>14 Tage 3 % Skonto, 30 Tage netto</td><td>sofort ohne Abzug</td></tr>
+            <tr><td><strong>Lieferung / Bezugskosten</strong></td><td>frei Haus (innerhalb von 2 Wochen)</td><td>frei Haus (innerhalb von 3 Wochen)</td><td>ab Werk, 120,00 € Transportkosten (1 Woche)</td></tr>
+            <tr><td><strong>Garantie &amp; Einweisung</strong></td><td>36 Monate Garantie, 3 Std. Vor-Ort-Einweisung inkl.</td><td>24 Monate Garantie, Online-Einweisung inkl.</td><td>24 Monate Garantie, 2 Std. Vor-Ort-Einweisung inkl.</td></tr>
+            <tr><td><strong>Zusatzinfos</strong></td><td>Techniker-Notdienst vor Ort (Bonn/Köln) in max. 4 Std.</td><td>Sehr moderne KI-Bildoptimierung, halbjährliche Webinare</td><td>Langjähriger Stammlieferant der Praxis für Verbrauchsmaterial</td></tr>
+          </tbody>
+        </table>
+      </div>
+    `,
+    steps: [
+      {
+        id: "f1_s1",
+        title: "Schritt 1: Quantitative Prüfung – Bezugskalkulation (alle Beträge netto in €)",
+        prompt: "Berechnen Sie für alle drei Anbieter den jeweiligen Bezugspreis (netto). Tragen Sie Ihre Ergebnisse in die Tabelle ein und prüfen Sie anschließend Ihre Berechnung.",
+        type: "calc_f1",
+        hint: "Reihenfolge der Bezugskalkulation: Listenpreis − Rabatt = Zieleinkaufspreis. Vom Zieleinkaufspreis wird das Skonto abgezogen (= Bareinkaufspreis). Erst danach werden Bezugskosten (Transport) addiert! Rabatt und Skonto sind keine eigenen Kriterien in der späteren Nutzwerttabelle.",
+        solution: `
+          <ul>
+            <li><strong>VetSono GmbH:</strong> 24.000,00 € − 5 % (1.200,00 €) = 22.800,00 € Zieleinkaufspreis − 2 % Skonto (456,00 €) = 22.344,00 € + 0,00 € = <strong>22.344,00 €</strong></li>
+            <li><strong>MediTier AG:</strong> 25.500,00 € − 8 % (2.040,00 €) = 23.460,00 € Zieleinkaufspreis − 3 % Skonto (703,80 €) = 22.756,20 € + 0,00 € = <strong>22.756,20 €</strong></li>
+            <li><strong>SonoPrax KG:</strong> 23.200,00 € − 0,00 € = 23.200,00 € − 0,00 € = 23.200,00 € + 120,00 € Transport = <strong>23.320,00 €</strong></li>
+          </ul>
+          <p>Rein preislich ist <strong>VetSono GmbH</strong> mit 22.344,00 € das günstigste Angebot.</p>
+        `
+      },
+      {
+        id: "f1_s2",
+        title: "Schritt 2: Qualitative Bewertung – Multifaktorenanalyse & Vortragsstruktur",
+        prompt: "Wählen Sie 4 bis 5 sinnvolle Bewertungskriterien (Summe der Gewichtung = 100 %), begründen Sie Ihre Auswahl und vergeben Sie Punkte (0–10) für die drei Anbieter. Formulieren Sie stichpunktartig Ihre Empfehlung für das Teamgespräch.",
+        type: "textarea",
+        placeholder: "1. Kriterien & Gewichtung (z. B. Bezugspreis 40 %, Garantie & Service/Notdienst 25 %, Einweisung & Schulung 20 %, Lieferzeit & Erfahrung 15 %)...\n2. Punktevergabe & gewichtete Wertung (Punkte × Gewichtung / 100)...\n3. Begründete Handlungsempfehlung für Dr. Lindner...",
+        hint: "Achten Sie darauf, dass die Summe Ihrer Gewichtungen genau 100 % ergibt und Rabatt/Skonto/Transport NICHT doppelt als eigene Kriterien auftauchen (sind schon im Bezugspreis!). Erwähnen Sie im Fachgespräch, dass die Multifaktorenanalyse ein subjektives Entscheidungsinstrument ist.",
+        solution: `
+          <p><strong>Beispielhafte Multifaktorenanalyse (individuelle Gewichtung zulässig, sofern schlüssig begründet):</strong></p>
+          <ul>
+            <li><strong>Bezugspreis (40 %):</strong> VetSono 10 P. (Wertung 4,00) | MediTier 8 P. (3,20) | SonoPrax 6 P. (2,40)</li>
+            <li><strong>Garantie &amp; technischer Vor-Ort-Service (30 %):</strong> VetSono 10 P. (36 Mon. + 4h-Notdienst = 3,00) | MediTier 5 P. (1,50) | SonoPrax 7 P. (2,10)</li>
+            <li><strong>Einweisung, Technik &amp; Fortbildung (15 %):</strong> VetSono 8 P. (1,20) | MediTier 9 P. (KI + Webinare = 1,35) | SonoPrax 6 P. (0,90)</li>
+            <li><strong>Lieferzeit &amp; bisherige Erfahrung (15 %):</strong> VetSono 7 P. (1,05) | MediTier 5 P. (0,75) | SonoPrax 10 P. (1 Wo. + Stammlieferant = 1,50)</li>
+            <li><strong>Gesamtergebnis:</strong> <strong>VetSono GmbH = 9,25 Punkte (Sieger)</strong> | SonoPrax KG = 6,90 Punkte | MediTier AG = 6,80 Punkte.</li>
+          </ul>
+        `
+      },
+      {
+        id: "f1_s3",
+        title: "Schritt 3: Vertragsabschluss & Leistungsstörungen (Fachgespräch)",
+        prompt: "a) Was gilt rechtlich, wenn das Angebot bis zum 15.10. befristet war, die Praxis aber erst am 18.10. bestellt?\nb) Welche vorrangigen und nachrangigen Rechte hat die Praxis, wenn das Gerät trotz verbindlichem Liefertermin nicht geliefert wird?",
+        type: "textarea",
+        placeholder: "a) Rechtliche Einordnung der verspäteten Bestellung (§ 150 BGB)...\nb) Vorrangige Rechte bei Lieferverzug (§ 286 BGB) & nachrangige Rechte nach Nachfristsetzung...",
+        hint: "Prüfen Sie § 150 Abs. 1 BGB (verspätete Annahme = neuer Antrag) sowie beim Lieferverzug die Unterscheidung zwischen Rechten ohne Nachfrist (Erfüllung + Verzögerungsschaden) und nach erfolgloser Nachfrist (Rücktritt oder Schadensersatz statt der Leistung).",
+        solution: `
+          <ul>
+            <li><strong>a) Verspätete Annahme (§ 150 Abs. 1 BGB):</strong> Die Bindungsfrist des Angebots ist abgelaufen. Die Bestellung vom 18.10. gilt rechtlich als <em>neuer Antrag (Angebot)</em> der Tierarztpraxis, den der Lieferant erst annehmen muss (z. B. durch Auftragsbestätigung).</li>
+            <li><strong>b) Lieferverzug (§ 286 BGB):</strong> Bei kalendermäßig bestimmtem Termin tritt Verzug automatisch am Folgetag ohne Mahnung ein (§ 286 Abs. 2 Nr. 1 BGB).<br>
+            – <em>Vorrangige Rechte:</em> Bestehen auf Lieferung + Ersatz des Verzögerungsschadens (z. B. Mietkosten für ein Ersatzgerät).<br>
+            – <em>Nachrangige Rechte (erst nach erfolgloser angemessener Nachfristsetzung):</em> Rücktritt vom Vertrag (§ 323 BGB) oder Schadensersatz statt der Leistung (§ 281 BGB, z. B. Mehrkosten eines Deckungskaufs).</li>
+          </ul>
+        `
+      }
+    ]
+  },
+  {
+    id: "fall2",
+    shortTitle: "Fall 2: Mangelhafte Lieferung",
+    lf: "LF 5 LS 3a • Wareneingang & Mängelrüge",
+    title: "Wareneingangskontrolle & Mängelrüge bei Praxisbedarf",
+    situation: `
+      <p>Sie sind am Empfang der <strong>Tierarztpraxis am Stadtpark (Dr. Helena Bergmann, Köln)</strong> tätig. Ein Paketdienst liefert zwei Kartons der Firma <strong>MedVet-Supply GmbH (Industriestr. 44, 41460 Neuss)</strong> an. Lieferschein (Nr. LS-2026-412) und Rechnung (Nr. RE-2026-889, zahlbar innerhalb von 14 Tagen mit 2 % Skonto oder 30 Tagen netto) liegen im Karton.</p>
+      <p>Bei der Kontrolle stellen Sie folgende Abweichungen von Ihrer Bestellung vom 02.11.2026 fest:</p>
+      <ul>
+        <li>Statt der bestellten <strong>5 Packungen sterile Einmalskalpelle (Größe 10)</strong> wurden <strong>5 Packungen Größe 22</strong> geliefert.</li>
+        <li>Bei einem gelieferten <strong>Pulsoximeter (Clip-Sensor)</strong> ist das Display gesprungen und das Gerät lässt sich nicht einschalten.</li>
+        <li>Die ebenfalls bestellten 10 Rollen Fixierpflaster sind einwandfrei und vollständig.</li>
+      </ul>
+    `,
+    steps: [
+      {
+        id: "f2_s1",
+        title: "Schritt 1: Systematischer Ablauf am Empfang & rechtliche Einordnung",
+        prompt: "Beschreiben Sie die geordneten Arbeitsschritte bei der Paketannahme und Wareneingangskontrolle. Ordnen Sie die beiden Beanstandungen rechtlich nach dem BGB ein und erläutern Sie die Rechte der Praxis sowie den Umgang mit der Rechnung.",
+        type: "textarea",
+        placeholder: "1. Äußere Prüfung bei Übergabe...\n2. Innere Wareneingangskontrolle...\n3. Rechtliche Einordnung der beiden Mängel (§ 434 BGB) & Gewährleistungsrechte (§§ 437, 439 BGB)...\n4. Rechnungsbearbeitung & Skontofrist...",
+        hint: "Denken Sie an § 434 Abs. 5 BGB (Falschlieferung = Aliud-Lieferung steht einem Sachmangel gleich) und § 434 Abs. 2 BGB (Beschaffenheitsmangel). Vorrangig ist stets die Nacherfüllung (§ 439 BGB) auf Kosten des Verkäufers!",
+        solution: `
+          <ul>
+            <li><strong>1. Paketannahme:</strong> Empfängeranschrift prüfen, Abgleich mit offenen Bestellungen, äußere Verpackung auf Transportschäden kontrollieren (bei Schäden sofort vom Fahrer quittieren lassen).</li>
+            <li><strong>2. Wareneingangskontrolle:</strong> Abgleich Lieferschein ↔ Bestellung ↔ gelieferte Ware nach Art, Menge, Größe und Unversehrtheit.</li>
+            <li><strong>3. Rechtliche Einordnung:</strong><br>
+            – <em>Skalpelle Größe 22 statt 10:</em> Falschlieferung, steht gemäß <strong>§ 434 Abs. 5 BGB</strong> einem Sachmangel gleich.<br>
+            – <em>Defektes Pulsoximeter:</em> Qualitäts-/Beschaffenheitsmangel gemäß <strong>§ 434 Abs. 2 BGB</strong>.<br>
+            – <em>Rechte (§§ 437, 439 BGB):</em> Vorrangig <strong>Nacherfüllung</strong> (hier: Neulieferung mangelfreier Skalpelle Gr. 10 und eines funktionsfähigen Pulsoximeters). Rücksendekosten trägt der Verkäufer (§ 439 Abs. 2 BGB). Nachrangige Rechte (Rücktritt, Minderung, Schadensersatz) erst nach erfolgloser Nachfristsetzung.</li>
+            <li><strong>4. Rechnungsbearbeitung:</strong> Nur den unstrittigen Teil (10 Rollen Fixierpflaster) unter Abzug von 2 % Skonto fristgerecht bezahlen; für die mangelhaften Positionen Zurückbehaltungsrecht ausüben und Skontofrist schriftlich sichern.</li>
+          </ul>
+        `
+      },
+      {
+        id: "f2_s2",
+        title: "Schritt 2: Formulierung einer rechtssicheren Mängelrüge",
+        prompt: "Formulieren Sie den vollständigen Geschäftsbrief (Mängelrüge) der Tierarztpraxis Dr. Helena Bergmann an die MedVet-Supply GmbH.",
+        type: "textarea",
+        placeholder: "Tierarztpraxis am Stadtpark, Dr. med. vet. Helena Bergmann...\nAn: MedVet-Supply GmbH...\n\nBetreff: Mängelrüge zu Ihrer Lieferung vom ... (Lieferschein-Nr. LS-2026-412 / Rechnungs-Nr. RE-2026-889)\n\nSehr geehrte Damen und Herren,\n...",
+        hint: "Vergessen Sie nicht: Bezug auf Bestellung, Lieferschein und Rechnung; konkrete Beschreibung beider Mängel; Geltendmachung der Nacherfüllung (§ 439 BGB) mit konkreter Nachfrist (z. B. 10 Tage); Klärung der Rücksendekosten sowie Hinweis auf den Teil-Einbehalt des Rechnungsbetrags.",
+        solution: `
+          <p><strong>Musterformulierung:</strong></p>
+          <p><em>Betreff: Mängelrüge – Lieferung vom [Datum], Lieferschein-Nr. LS-2026-412, Rechnungs-Nr. RE-2026-889</em></p>
+          <p>Sehr geehrte Damen und Herren,<br>
+          bei der sofortigen Wareneingangskontrolle Ihrer heutigen Lieferung mussten wir folgende Mängel feststellen:<br>
+          1. Entgegen unserer Bestellung vom 02.11.2026 lieferten Sie 5 Packungen Einmalskalpelle der Größe 22 statt der bestellten Größe 10 (Falschlieferung).<br>
+          2. Das gelieferte Pulsoximeter weist ein gesprungenes Display auf und ist nicht funktionsfähig.<br>
+          Im Rahmen der gesetzlichen Nacherfüllung (§ 439 BGB) fordern wir Sie auf, uns bis zum [Datum + 10 Tage] mangelfreie Ersatzware (5 Packungen Einmalskalpelle Gr. 10 sowie ein unbeschädigtes Pulsoximeter) zu liefern. Bitte teilen Sie uns kurzfristig mit, wie die Rücksendung der beanstandeten Artikel auf Ihre Kosten erfolgen soll.<br>
+          Den unstrittigen Rechnungsbetrag für die Fixierpflaster überweisen wir fristgerecht unter Abzug von 2 % Skonto; den Restbetrag behalten wir bis zur mangelfreien Neulieferung ein.<br>
+          Mit freundlichen Grüßen<br>
+          Tierarztpraxis Dr. Helena Bergmann • i. A. [Ihr Name]</p>
+        `
+      }
+    ]
+  },
+  {
+    id: "fall3",
+    shortTitle: "Fall 3: Mutterschutz & DIN 5007",
+    lf: "LF 12 LS 5 & LF 8 LS 3 • Personal & Schriftgut",
+    title: "Mutterschutz in der Tierarztpraxis & Alphabetisches Sortieren (DIN 5007)",
+    situation: `
+      <p>Ihre Kollegin <strong>Miriam Lindemann</strong> (vollzeitbeschäftigte TFA in der Praxis Dr. Bergmann, Köln) teilt Ihnen und der Praxisleitung heute mit, dass sie in der 9. Woche schwanger ist.</p>
+      <p>Dr. Bergmann möchte sofort alle gesetzlichen Vorgaben zum Schutz von Frau Lindemann umsetzen und bittet Sie um eine Übersicht der erforderlichen Maßnahmen und Schutzfristen. Zudem soll Miriam ab sofort überwiegend Verwaltungsaufgaben übernehmen und zunächst das unsortierte Archiv der Klientenkartei nach <strong>DIN 5007</strong> neu ordnen.</p>
+    `,
+    steps: [
+      {
+        id: "f3_s1",
+        title: "Schritt 1: Mutterschutzgesetz (MuSchG) & Strahlenschutz in der Tierarztpraxis",
+        prompt: "Erläutern Sie:\n1. Welche sofortigen Pflichten hat der Arbeitgeber nach Bekanntwerden der Schwangerschaft?\n2. Welche 5 konkreten Tätigkeiten/Arbeitszeiten sind in der Tierarztpraxis für Frau Lindemann ab sofort unzulässig?\n3. Welche Schutzfristen vor und nach der Entbindung gelten und wie ist Frau Lindemann finanziell abgesichert?",
+        type: "textarea",
+        placeholder: "1. Arbeitgeberpflichten (Meldung Aufsichtsbehörde, Gefährdungsbeurteilung, Rangfolge der Schutzmaßnahmen)...\n2. 5 konkrete Beschäftigungsbeschränkungen in der Tierarztpraxis (Infektionen, Röntgen, Heben, Arbeitszeit)...\n3. Schutzfristen (6 Wochen / 8 bzw. 12 Wochen) & Mutterschaftsgeld...",
+        hint: "Achten Sie auf die gesetzliche Rangfolge nach § 13 MuSchG (1. Arbeitsplatz umgestalten, 2. Umsetzung auf sicheren Arbeitsplatz, 3. erst zuletzt betriebliches Beschäftigungsverbot) sowie auf die Aufsichtsbehörde in NRW (Bezirksregierung) und Strahlenschutz (§ 69 StrlSchV / § 78 StrlSchG).",
+        solution: `
+          <ul>
+            <li><strong>1. Arbeitgeberpflichten (§§ 10, 13, 27 MuSchG):</strong> Unverzügliche Mitteilung an die Aufsichtsbehörde (in NRW: Bezirksregierung, § 27 MuSchG). Anlassbezogene Gefährdungsbeurteilung (§ 10 MuSchG) und Einhaltung der Rangfolge nach § 13 MuSchG: (1) Arbeitsplatz umgestalten → (2) Umsetzung auf geeigneten Arbeitsplatz (Anmeldung/Verwaltung) → (3) erst als letztes Mittel betriebliches Beschäftigungsverbot.</li>
+            <li><strong>2. Unzulässige Tätigkeiten in der Tierarztpraxis (§§ 4–6, 11 MuSchG, StrlSchV):</strong><br>
+            – Kein Umgang mit infektiösen Materialien/Zoonoseerregern (z. B. Kotproben/Toxoplasmose, Blut).<br>
+            – Kein Halten widersetzlicher/aggressiver Tiere (Verletzungsgefahr).<br>
+            – Kein Einsatz im Röntgen-Kontrollbereich (Dosisgrenzwert 1 mSv für ungeborenes Kind, praktisches Risiko beim Halten von Tieren; § 69 StrlSchV).<br>
+            – Kein Umgang mit Inhalationsnarkosegasen oder Zytostatika.<br>
+            – Kein regelmäßiges Heben von Lasten &gt; 5 kg (gelegentlich &gt; 10 kg); max. 8,5 Std./Tag, keine Nachtarbeit (20–6 Uhr), Bereitstellung einer Sitzgelegenheit.</li>
+            <li><strong>3. Schutzfristen &amp; Vergütung (§§ 3, 17–20 MuSchG):</strong><br>
+            – 6 Wochen vor errechnetem Geburtstermin (relatives Beschäftigungsverbot – Arbeiten auf ausdrücklichen, jederzeit widerruflichen Wunsch möglich).<br>
+            – 8 Wochen nach Geburt (absolutes Beschäftigungsverbot; Verlängerung auf <strong>12 Wochen</strong> bei Frühgeburten, Mehrlingsgeburten oder ärztlich festgestellter Behinderung des Kindes).<br>
+            – Finanzierung: Mutterschaftsgeld der Krankenkasse (max. 13,00 €/Kalendertag) + Arbeitgeberzuschuss bis zum durchschnittlichen Nettoentgelt der letzten 3 abgerechneten Kalendermonate (Erstattung über U2-Umlage). Besonderer Kündigungsschutz (§ 17 MuSchG).</li>
+          </ul>
+        `
+      },
+      {
+        id: "f3_s2",
+        title: "Schritt 2: Interaktive Sortierübung nach DIN 5007",
+        prompt: "Bringen Sie die folgenden 10 Klientenkarteikarten mit den Pfeil-Buttons in die exakte alphabetische Reihenfolge nach DIN 5007 und tippen Sie auf „Reihenfolge prüfen“.",
+        type: "sort_din",
+        items: [
+          { id: "k1", text: "Meyer-Lüdenscheid, Petra", rank: 7 },
+          { id: "k2", text: "Meyer, Dr. Thomas", rank: 6 },
+          { id: "k3", text: "Meyers, Katrin", rank: 10 },
+          { id: "k4", text: "Meyer, Anna", rank: 5 },
+          { id: "k5", text: "Meyerhoff, Stefan", rank: 9 },
+          { id: "k6", text: "Meißner, Prof. Dr. Klaus", rank: 3 },
+          { id: "k7", text: "Meyer-Wölke, Sabine", rank: 8 },
+          { id: "k8", text: "Meißner, Klaus-Peter", rank: 4 },
+          { id: "k9", text: "Meier, Lukas", rank: 1 },
+          { id: "k10", text: "Meier-Berg, Julia", rank: 2 }
+        ],
+        hint: "DIN 5007 Regeln: (1) Buchstabe für Buchstabe (Meier vor Meißner vor Meyer). (2) Umlaute wie ä, ö, ü werden wie a, o, u behandelt (ß = ss). (3) Leerzeichen und Bindestrich stehen VOR jedem Buchstaben (Meyer vor Meyer-Lüdenscheid vor Meyerhoff). (4) Akademische Grade (Dr., Prof.) werden ignoriert!",
+        solution: `
+          <p><strong>Korrekte Reihenfolge nach DIN 5007:</strong></p>
+          <ol>
+            <li>Meier, Lukas (M-e-i-e...)</li>
+            <li>Meier-Berg, Julia (M-e-i-e-r-[Bindestrich]...)</li>
+            <li>Meißner, Prof. Dr. Klaus (M-e-i-s-s..., Prof. Dr. wird ignoriert, Klaus vor Klaus-Peter)</li>
+            <li>Meißner, Klaus-Peter</li>
+            <li>Meyer, Anna (M-e-y-e-r-[Leerzeichen]...)</li>
+            <li>Meyer, Dr. Thomas (Dr. wird ignoriert)</li>
+            <li>Meyer-Lüdenscheid, Petra (Leerzeichen/Bindestrich vor Buchstabe, L vor W)</li>
+            <li>Meyer-Wölke, Sabine</li>
+            <li>Meyerhoff, Stefan (h kommt nach Bindestrich)</li>
+            <li>Meyers, Katrin</li>
+          </ol>
+        `
+      }
+    ]
+  },
+  {
+    id: "fall4",
+    shortTitle: "Fall 4: Gehaltsabrechnung & VL",
+    lf: "LF 12 LS 2b • Entgeltabrechnung",
+    title: "Lohn- und Gehaltsabrechnung inkl. vermögenswirksamer Leistungen (Stand 2026)",
+    situation: `
+      <p>Die Tiermedizinische Fachangestellte <strong>Sophia Hartmann</strong> ist 26 Jahre alt und kinderlos. Sie arbeitet als Vollzeitkraft (40 Std./Woche) in der Tierarztpraxis Dr. Bergmann in Köln (NRW) mit einem vereinbarten individuellen Grundgehalt von <strong>3.200,00 €</strong>.</p>
+      <p>Dr. Bergmann zahlt ihr monatlich einen Arbeitgeberzuschuss zu den vermögenswirksamen Leistungen (VL) in Höhe von <strong>35,00 €</strong>. Frau Hartmann lässt insgesamt <strong>50,00 €</strong> monatlich auf ihren Bausparvertrag überweisen.</p>
+      <p>Frau Hartmann ist verheiratet; beide Ehepartner verdienen annähernd gleich viel und haben keinen Antrag auf Steuerklassenwechsel gestellt. Sophia ist evangelisch und gesetzlich versichert (Zusatzbeitrag 2,69 %).</p>
+    `,
+    steps: [
+      {
+        id: "f4_s1",
+        title: "Schritt 1: Steuermerkmale & Gehaltsabrechnung berechnen",
+        prompt: "Schlagen Sie die Werte in den „Anlagen & Tabellen“ (oben rechts) nach und berechnen Sie die vollständige Gehaltsabrechnung für Sophia Hartmann.",
+        type: "calc_f4",
+        hint: "Gesamtbrutto = 3.200,00 € Grundgehalt + 35,00 € AG-VL = 3.235,00 €. Verheiratet + ähnliches Einkommen = Steuerklasse IV, KFB 0. Da Sophia 26 Jahre alt und kinderlos ist, zahlt sie den PV-Kinderlosenzuschlag (+0,60 %, also 2,40 % AN-Anteil).",
+        solution: `
+          <p><strong>Steuermerkmale:</strong> Steuerklasse <strong>IV</strong>, Kinderfreibetrag <strong>0</strong> (kinderlos, 26 Jahre → PV-Kinderlosenzuschlag +0,60 %).</p>
+          <ul>
+            <li>Grundgehalt (vereinbart): <strong>3.200,00 €</strong> + AG-Anteil VL: <strong>35,00 €</strong> = Gesamtbrutto: <strong>3.235,00 €</strong></li>
+            <li>− Lohnsteuer (StKl IV, KFB 0 laut Tabelle 3.235,00 €): <strong>353,41 €</strong></li>
+            <li>− Solidaritätszuschlag: <strong>0,00 €</strong></li>
+            <li>− Kirchensteuer (evangelisch, NRW 9 %): <strong>31,80 €</strong> (Summe Steuern = 385,21 €)</li>
+            <li>− Rentenversicherung (9,30 % von 3.235,00 €): <strong>300,86 €</strong></li>
+            <li>− Arbeitslosenversicherung (1,30 % von 3.235,00 €): <strong>42,06 €</strong></li>
+            <li>− Krankenversicherung (7,30 % + 1,345 % = 8,645 % von 3.235,00 €): <strong>279,67 €</strong></li>
+            <li>− Pflegeversicherung (1,80 % + 0,60 % = 2,40 % von 3.235,00 €): <strong>77,64 €</strong> (Summe SV-AN = 700,23 €)</li>
+            <li>= Nettoentgelt: 3.235,00 € − 385,21 € − 700,23 € = <strong>2.149,56 €</strong></li>
+            <li>− Überweisung VL an Bausparkasse (35,00 € AG + 15,00 € AN): <strong>50,00 €</strong></li>
+            <li>= <strong>Auszahlungsbetrag: 2.099,56 €</strong></li>
+          </ul>
+        `
+      },
+      {
+        id: "f4_s2",
+        title: "Schritt 2: Arbeitgeberbelastung, Zahlungswege & VL-Förderung",
+        prompt: "a) Welchen Gesamtbetrag muss die Praxis für Frau Hartmann an die Krankenkasse (Einzugsstelle) überweisen, und wohin gehen die Steuern?\nb) Erläutern Sie kurz die Vorteile vermögenswirksamer Leistungen und die staatliche Arbeitnehmer-Sparzulage.",
+        type: "textarea",
+        placeholder: "a) Berechnung AG-Anteil SV (Achtung: AG zahlt keinen Kinderlosenzuschlag bei PV!) + Gesamtüberweisung an Krankenkasse + Empfänger der Steuern...\nb) Vorteile von VL & Voraussetzungen der Arbeitnehmer-Sparzulage...",
+        hint: "Wichtig: Den Kinderlosenzuschlag von 0,60 % in der Pflegeversicherung trägt der Arbeitnehmer allein! Der Arbeitgeber zahlt immer nur 1,80 % PV-Anteil.",
+        solution: `
+          <ul>
+            <li><strong>a) SV-Gesamtüberweisung &amp; Steuern:</strong><br>
+            AG-Anteil SV: RV (300,86 €) + AV (42,06 €) + KV (279,67 €) + PV (1,80 % von 3.235,00 € = <strong>58,23 €</strong>) = <strong>680,82 €</strong>.<br>
+            Gesamtüberweisung an die <strong>Krankenkasse als Einzugsstelle</strong>: 700,23 € (AN) + 680,82 € (AG) = <strong>1.381,05 €</strong> (zzgl. Umlagen U1/U2/Insolvenzgeldumlage).<br>
+            Die Steuern (<strong>385,21 €</strong>) werden an das zuständige <strong>Betriebsstätten-Finanzamt</strong> abgeführt.</li>
+            <li><strong>b) Vermögenswirksame Leistungen (VL):</strong> Zusätzliche Sparleistung des Arbeitgebers (Bausparvertrag, Aktienfonds, Banksparplan; 6 Jahre Einzahlung + 1 Jahr Ruhezeit = 7 Jahre Sperrfrist). Staatliche Förderung über die <strong>Arbeitnehmer-Sparzulage</strong> (9 % auf max. 470 €/Jahr beim Bausparen; 20 % auf max. 400 €/Jahr beim Fondssparen), sofern das zu versteuernde Einkommen 40.000 € (Alleinstehende) bzw. 80.000 € (Verheiratete) nicht übersteigt.</li>
+          </ul>
+        `
+      }
+    ]
+  },
+  {
+    id: "fall5",
+    shortTitle: "Fall 5: Sprechstunde & Mahnwesen",
+    lf: "LF 8 LS 1 & LS 6 • Organisation & Zahlungsverzug",
+    title: "Sprechstundenorganisation & Außergerichtliches/Gerichtliches Mahnverfahren",
+    situation: `
+      <p>In der <strong>Tierarztpraxis Dr. med. vet. Martin Vogt</strong> (Rheinstraße 88, 50678 Köln) kommt es im Wartezimmer regelmäßig zu langen Wartezeiten und Unruhe zwischen Hunden und Katzen, da bisher ausschließlich eine offene Sprechstunde angeboten wird.</p>
+      <p>Gleichzeitig gibt es ein offenes Forderungsproblem: Der Klient <strong>Thomas Brenner</strong> hat die Rechnung (Nr. 2026-1094) über eine Zahnsteinentfernung und Zahnextraktion bei seinem Kater „Leo“ in Höhe von <strong>480,00 €</strong> nicht bezahlt. Die Rechnung wurde am <strong>10.03.2026</strong> versandt und enthielt ein kalendermäßig bestimmtes Zahlungsziel bis zum <strong>31.03.2026</strong>. Auch bis zum <strong>19.06.2026</strong> ist trotz zweier Mahnungen kein Geld eingegangen.</p>
+    `,
+    steps: [
+      {
+        id: "f5_s1",
+        title: "Schritt 1: Vergleich der Sprechstundensysteme",
+        prompt: "Vergleichen Sie die offene Sprechstunde, die halboffene Sprechstunde und die reine Terminsprechstunde (Bestellpraxis). Nennen Sie je 3 Vor- und Nachteile der Bestellpraxis sowie 4 Grundregeln für deren Einführung.",
+        type: "textarea",
+        placeholder: "1. Definition der drei Systeme...\n2. Vorteile Bestellpraxis (für Praxis & Klienten)...\n3. Nachteile Bestellpraxis...\n4. Grundregeln für ein funktionierendes Bestellsystem...",
+        hint: "Denken Sie beim Bestellsystem an: Pufferzeiten für Notfälle, realistische Zeitplanung pro Behandlungsart, Abfrage des Besuchsgrundes am Telefon und Terminerinnerungen.",
+        solution: `
+          <ul>
+            <li><strong>Systeme:</strong> <em>Offen</em> (Kommen ohne Anmeldung innerhalb der Sprechzeiten), <em>Halboffen</em> (Kombination aus festen offenen Zeiten und Terminzeiten für OPs/Diagnostik), <em>Reine Bestellpraxis</em> (nur nach Terminvereinbarung, außer Notfälle).</li>
+            <li><strong>Vorteile Bestellpraxis:</strong> Gleichmäßige Auslastung ohne Stress, gezielte Raum-/Gerätevorbereitung, höhere Behandlungsqualität ohne Zeitdruck, kurze Wartezeiten, entspanntere Tiere.</li>
+            <li><strong>Nachteile:</strong> Notfälle/Verspätungen bringen Plan durcheinander, hoher Pflegeaufwand für Terminkalender, Beschwerden bei Wartezeit trotz Termin, Klienten müssen Termin merken.</li>
+            <li><strong>Grundregeln:</strong> Realistische Zeitvorgaben, tägliche Notfall-Puffer einplanen, Besuchsgrund vorab abklären, Termindisziplin im Team, Terminkärtchen/SMS-Reminder.</li>
+          </ul>
+        `
+      },
+      {
+        id: "f5_s2",
+        title: "Schritt 2: Zahlungsverzug, Verzugszinsen & gerichtliches Mahnverfahren",
+        prompt: "a) Wann ist Herr Brenner rechtlich in Zahlungsverzug geraten (§ 286 BGB)?\nb) Berechnen Sie die Verzugszinsen vom 01.04.2026 bis einschließlich 19.06.2026 bei einem vereinbarten Verzugszinssatz von 10,50 % p. a. sowie die Gesamtforderung inkl. 6,00 € Mahngebühren.\nc) Beschreiben Sie den Ablauf des gerichtlichen Mahnverfahrens in NRW (zuständiges Gericht, Fristen, Vollstreckung).",
+        type: "textarea",
+        placeholder: "a) Verzugseintritt & Rechtsgrundlage...\nb) Berechnung Zinstage (April + Mai + Juni) & Zinsformel...\nc) Ablauf gerichtliches Mahnverfahren (Mahngericht NRW, Mahnbescheid, Widerspruch, Vollstreckungsbescheid)...",
+        hint: "Zinstage kaufmännisch (30/360): April = 30 Tage, Mai = 30 Tage, Juni = 19 Tage → 79 Tage (kalendermäßig: 30+31+19 = 80 Tage). Zuständiges zentrales Mahngericht für Köln: Amtsgericht Euskirchen.",
+        solution: `
+          <ul>
+            <li><strong>a) Verzugseintritt (§ 286 Abs. 2 Nr. 1 BGB):</strong> Da ein kalendermäßig bestimmtes Zahlungsziel (31.03.2026) vereinbart war, tritt ab dem <strong>01.04.2026</strong> automatisch Zahlungsverzug ohne Mahnung ein.</li>
+            <li><strong>b) Zinsberechnung (kaufmännische Methode 30/360):</strong><br>
+            Zinstage: April (30 Tage) + Mai (30 Tage) + Juni (19 Tage) = <strong>79 Zinstage</strong> (bei kalendermäßiger Zählung: 30 + 31 + 19 = 80 Tage).<br>
+            Zinsen (79 Tage): <code>(480,00 € × 10,50 × 79) ÷ (100 × 360) = <strong>11,06 €</strong></code> (bei 80 Tagen: 11,20 €).<br>
+            Gesamtforderung: 480,00 € + 6,00 € Mahngebühren + 11,06 € Zinsen = <strong>497,06 €</strong> (bzw. 497,20 €).<br>
+            <em>Hinweis:</em> Ohne vertragliche Vereinbarung beträgt der gesetzliche Verzugszinssatz für Verbraucher 5 Prozentpunkte über dem Basiszinssatz (§ 288 Abs. 1 BGB).</li>
+            <li><strong>c) Gerichtliches Mahnverfahren:</strong><br>
+            1. Online-Antrag auf <strong>Mahnbescheid</strong> beim zentralen Mahngericht in NRW: <strong>Amtsgericht Euskirchen</strong> (zuständig für den OLG-Bezirk Köln; AG Hagen für Düsseldorf/Hamm).<br>
+            2. Nach Zustellung hat Herr Brenner <strong>2 Wochen Frist für einen Widerspruch</strong> (bei Widerspruch → streitiges Gerichtsverfahren).<br>
+            3. Reagiert er nicht → Antrag auf <strong>Vollstreckungsbescheid</strong> (erneut 2 Wochen Einspruchsfrist). Danach rechtskräftiger Vollstreckungstitel (30 Jahre gültig) → Zwangsvollstreckung durch Gerichtsvollzieher.</li>
+          </ul>
+        `
+      }
+    ]
+  },
+  {
+    id: "fall6",
+    shortTitle: "Fall 6: Datenschutz & Tierseuchen",
+    lf: "LF 2 LS 2 & Berufsrecht • Datenschutz & Schweigepflicht",
+    title: "Datenschutz, Datensicherheit & Gesetzliche Meldepflichten in der Praxis",
+    situation: `
+      <p>Bei einer internen Qualitätsbesprechung stellt das Team der <strong>Tierarztpraxis Dr. Bergmann</strong> fest, dass am Empfang häufig Patientenakten offen auf dem Tresen liegen, der Empfangs-PC bei kurzen Abwesenheiten nicht gesperrt wird und Datensicherungen unregelmäßig erfolgen.</p>
+      <p>Zudem wird am Nachmittag ein aus dem Ausland illegal eingeführter Welpe mit hochgradigem Verdacht auf <strong>Tollwut</strong> vorgestellt. Der Besitzer weigert sich jedoch vehement, dass seine Kontaktdaten weitergegeben werden, und beruft sich auf die tierärztliche Schweigepflicht und den Datenschutz.</p>
+    `,
+    steps: [
+      {
+        id: "f6_s1",
+        title: "Schritt 1: Datenschutz vs. Datensicherheit & Schutzmaßnahmen (TOM)",
+        prompt: "1. Grenzen Sie die Begriffe „Datenschutz“ und „Datensicherheit“ klar voneinander ab und nennen Sie die Rechtsgrundlagen.\n2. Schlagen Sie 6 konkrete technische und organisatorische Maßnahmen (TOM) vor, um Datenschutz und Datensicherheit in der Praxis zu verbessern.",
+        type: "textarea",
+        placeholder: "1. Definition Datenschutz vs. Datensicherheit & Gesetze (DSGVO, BDSG, Berufsordnung)...\n2. 6 konkrete Maßnahmen (Empfang, Passwörter, Backups nach Großvater-Vater-Sohn-Prinzip, Auftragsverarbeitung)...",
+        hint: "Datenschutz = Schutz der Person vor Missbrauch ihrer Daten (informationelle Selbstbestimmung). Datensicherheit = Schutz der Daten selbst vor Verlust, Zerstörung oder unbefugtem Zugriff (Backups, Firewall, Sperrbildschirm).",
+        solution: `
+          <ul>
+            <li><strong>1. Abgrenzung &amp; Grundlagen:</strong><br>
+            – <em>Datenschutz:</em> Schutz des Rechts des Einzelnen auf informationelle Selbstbestimmung (Schutz personenbezogener Daten vor unbefugter Verarbeitung/Weitergabe).<br>
+            – <em>Datensicherheit:</em> Technische und organisatorische Maßnahmen (TOM) zur Sicherung aller Praxisdaten vor Verlust, Verfälschung oder unbefugtem Zugriff.<br>
+            – <em>Rechtsgrundlagen:</em> DSGVO, Bundesdatenschutzgesetz (BDSG), tierärztliche Schweigepflicht (Berufsordnung der Tierärztekammer).</li>
+            <li><strong>2. Konkrete Maßnahmen:</strong> (1) Automatische Bildschirmsperre &amp; Blickschutzfolie am Empfang, (2) individuelle Benutzerkonten mit sicheren Passwörtern &amp; Rollenrechten, (3) regelmäßige Backups nach dem <strong>Großvater-Vater-Sohn-Prinzip</strong> (verschlüsselt auf externen Medien/NAS/Cloud), (4) keine offenen Akten auf dem Tresen (verschließbare Aktenschränke), (5) Auftragsverarbeitungsvertrag (AVV) mit IT-/Cloud-Dienstleistern, (6) Firewall &amp; aktueller Virenschutz.</li>
+          </ul>
+        `
+      },
+      {
+        id: "f6_s2",
+        title: "Schritt 2: Durchbrechung der Schweigepflicht & Meldepflichten",
+        prompt: "Darf bzw. muss die Tierarztpraxis die Daten des Welpenbesitzers trotz seines Widerspruchs melden? Begründen Sie Ihre Antwort rechtlich und nennen Sie die zuständige Behörde sowie weitere Ausnahmen von der Schweigepflicht.",
+        type: "textarea",
+        placeholder: "Rechtliche Bewertung (Tollwut = anzeigepflichtige Tierseuche, TierGesG, Zoonose/IfSG, zuständige Behörde)...",
+        hint: "Gesetzliche Meldepflichten stehen über der Schweigepflicht und erfordern keine Einwilligung des Klienten (Art. 6 Abs. 1 lit. c DSGVO – rechtliche Verpflichtung).",
+        solution: `
+          <ul>
+            <li><strong>Ja, es besteht eine gesetzliche Pflicht zur sofortigen Meldung!</strong></li>
+            <li><strong>Begründung:</strong> Tollwut ist eine <strong>anzeigepflichtige Tierseuche</strong> nach dem Tiergesundheitsgesetz (TierGesG) i. V. m. der Verordnung über anzeigepflichtige Tierseuchen sowie eine lebensgefährliche Zoonose (Infektionsschutzgesetz – IfSG).</li>
+            <li><strong>Zuständige Behörde:</strong> Unverzügliche Anzeige beim zuständigen <strong>Veterinäramt</strong> (und bei Kontaktpersonen ggf. Gesundheitsamt). Die gesetzliche Pflicht geht der Schweigepflicht und dem Widerspruch des Klienten vor (Art. 6 Abs. 1 lit. c DSGVO).</li>
+            <li><strong>Weitere Ausnahmen:</strong> Andere anzeigepflichtige Tierseuchen (z. B. Maul- und Klauenseuche, Geflügelpest, Afrikanische Schweinepest), schwerwiegende Verstöße gegen das Tierschutzgesetz sowie geplante schwere Straftaten (§ 138 StGB).</li>
+          </ul>
+        `
+      }
+    ]
+  },
+  {
+    id: "fall7",
+    shortTitle: "Fall 7: Ratenkauf & Lagerhaltung",
+    lf: "LF 5 LS 2 & LS 5 • Finanzierung & Materialwirtschaft",
+    title: "Ratenkauf eines Dentalequipment-Sets & Lagerwirtschaft in der Tierarztpraxis",
+    situation: `
+      <p>Für die Erweiterung der Zahnstation liegt der Tierarztpraxis ein Angebot über eine mobile Dentaleinheit vor. Der <strong>Barzahlungspreis beträgt 8.400,00 €</strong>. Alternativ bietet der Händler einen <strong>Ratenkauf</strong> an: <strong>2.400,00 € Anzahlung</strong> bei Lieferung sowie <strong>24 Monatsraten zu je 275,00 €</strong>.</p>
+      <p>Gleichzeitig möchte Dr. Bergmann die Lagerhaltung für Medikamente und Verbrauchsmaterialien optimieren, da zuletzt ein teures Antibiotikum abgelaufen ist, während gleichzeitig Nahtmaterial plötzlich vergriffen war.</p>
+    `,
+    steps: [
+      {
+        id: "f7_s1",
+        title: "Schritt 1: Ratenkauf vs. Barzahlung & gesetzliche Vorschriften",
+        prompt: "a) Berechnen Sie den Teilzahlungspreis und die Mehrkosten des Ratenkaufs gegenüber der Barzahlung.\nb) Nennen Sie 4 gesetzliche Vorschriften bzw. Pflichtangaben für einen Ratenkaufvertrag (§§ 491 ff., 506 BGB).",
+        type: "textarea",
+        placeholder: "a) Berechnung Teilzahlungspreis = Anzahlung + Summe der Monatsraten, Differenz zum Barpreis...\nb) Formvorschrift, Pflichtangaben, Eigentumsvorbehalt, Widerrufsrecht bei Verbrauchern...",
+        hint: "Rechnen Sie: 2.400,00 € + (24 × 275,00 €). Vergleichen Sie diesen Betrag mit dem Barpreis von 8.400,00 €.",
+        solution: `
+          <ul>
+            <li><strong>a) Kostenvergleich:</strong><br>
+            Ratenbetrag gesamt: 24 × 275,00 € = <strong>6.600,00 €</strong>.<br>
+            Teilzahlungspreis: 2.400,00 € Anzahlung + 6.600,00 € = <strong>9.000,00 €</strong>.<br>
+            Mehrkosten gegenüber Barpreis (8.400,00 €): 9.000,00 € − 8.400,00 € = <strong>600,00 €</strong> (Finanzierungskosten für den Nettodarlehensbetrag von 6.000,00 € über 2 Jahre).</li>
+            <li><strong>b) Gesetzliche Vorschriften (§§ 491 ff., 506 BGB):</strong> Textform vorgeschrieben (§ 492 BGB); Pflichtangaben im Vertrag (Barzahlungspreis, Teilzahlungspreis, Nettodarlehensbetrag, Sollzinssatz, effektiver Jahreszins, Höhe/Zahl/Fälligkeit der Raten); häufig Vereinbarung eines Eigentumsvorbehalts (§ 449 BGB); bei Verbrauchern gesetzliches Widerrufsrecht von 14 Tagen (§ 495 BGB).</li>
+          </ul>
+        `
+      },
+      {
+        id: "f7_s2",
+        title: "Schritt 2: Lagerkennziffern, FIFO-Prinzip & Lagerprozesse",
+        prompt: "a) Erklären Sie die Begriffe Mindestbestand, Meldebestand und das FIFO-Prinzip sowie warum das Just-in-time-Prinzip für Notfallmedikamente in einer Tierarztpraxis ungeeignet ist.\nb) Bringen Sie die 6 Schritte des Lagerprozesses in die richtige Reihenfolge und prüfen Sie Ihre Sortierung.",
+        type: "sort_lager",
+        items: [
+          { id: "l1", text: "Wareneingangskontrolle durchführen", rank: 4 },
+          { id: "l2", text: "Verbrauch laufend erfassen (Praxissoftware)", rank: 1 },
+          { id: "l3", text: "Lagerpflege & Verfallskontrolle (FIFO)", rank: 6 },
+          { id: "l4", text: "Bestellvorbereitung (Meldebestand prüfen)", rank: 2 },
+          { id: "l5", text: "Fachgerechte Einlagerung (Kühlkette, BtM-Tresor)", rank: 5 },
+          { id: "l6", text: "Bestellabwicklung (Bestellung auslösen)", rank: 3 }
+        ],
+        hint: "Meldebestand = Mindestbestand + Verbrauch während der Lieferzeit. FIFO = First In – First Out (ältere Chargen mit kürzerem Verfallsdatum nach vorne stellen).",
+        solution: `
+          <ul>
+            <li><strong>Mindestbestand:</strong> Eiserne Reserve zur Überbrückung von Lieferverzögerungen oder plötzlichem Mehrbedarf.</li>
+            <li><strong>Meldebestand (Bestellpunkt):</strong> Bestandsmenge, bei deren Erreichen nachbestellt werden muss (<code>Mindestbestand + Tagesverbrauch × Lieferzeit</code>).</li>
+            <li><strong>FIFO-Prinzip (First In – First Out):</strong> Zuerst eingelagerte Waren werden zuerst verbraucht (Vermeidung von Verfallskosten).</li>
+            <li><strong>Just-in-time:</strong> Verzicht auf Lagerhaltung (Lieferung erst bei akutem Bedarf) – in einer Tierarztpraxis für Medikamente ungeeignet, da bei Notfällen sofortige Behandlungsbereitschaft erforderlich ist.</li>
+            <li><strong>Reihenfolge Lagerprozess:</strong> 1. Verbrauchserfassung → 2. Bestellvorbereitung → 3. Bestellabwicklung → 4. Wareneingangskontrolle → 5. Einlagerung → 6. Lagerpflege.</li>
+          </ul>
+        `
+      }
+    ]
+  },
+  {
+    id: "fall8",
+    shortTitle: "Fall 8: Quittung, USt & Ablage",
+    lf: "LF 8 LS 2–5 • Abrechnung, Post & Ablage",
+    title: "Tierarztrechnung mit gemischten Umsatzsteuersätzen, Posteingang & Ablagearten",
+    situation: `
+      <p>Am Empfang möchte Klient <strong>Markus Seidel</strong> nach der Behandlung seiner Hündin „Nala“ folgende Positionen direkt per Girocard (EC-Karte) bezahlen und benötigt einen Zahlungsbeleg:</p>
+      <ul>
+        <li>Allgemeine Untersuchung inkl. Beratung: <strong>38,00 € netto</strong></li>
+        <li>Injektion und mitgegebenes Schmerzmittel: <strong>22,00 € netto</strong></li>
+        <li>1 Sack Spezial-Nierendiätfutter zum Mitnehmen: <strong>40,00 € netto</strong></li>
+      </ul>
+      <p>Außerdem sollen Sie unserer neuen Auszubildenden erklären, wie der tägliche Posteingang geordnet bearbeitet wird und welche Vor- und Nachteile die vier klassischen Ablagearten (liegend, stehend, hängend, pendelnd) haben.</p>
+    `,
+    steps: [
+      {
+        id: "f8_s1",
+        title: "Schritt 1: Umsatzsteuer & Brutto-Rechnungsbetrag berechnen",
+        prompt: "Berechnen Sie die Umsatzsteuer und den Bruttobetrag getrennt nach Steuersätzen sowie den Gesamtbetrag. Erläutern Sie, was beim Ausstellen von Quittungen mit unterschiedlichen Umsatzsteuersätzen zu beachten ist.",
+        type: "calc_f8",
+        hint: "Tierärztliche Leistungen und Tierarzneimittel unterliegen dem Regelsteuersatz von 19 % USt (§ 12 Abs. 1 UStG). Futtermittel (auch Spezial-/Diätfutter) unterliegen dem ermäßigten Steuersatz von 7 % USt (§ 12 Abs. 2 UStG). Auf einer handschriftlichen Standard-Quittung darf kein Mischsteuersatz stehen – daher getrennte Ausweisung bzw. zwei Quittungen!",
+        solution: `
+          <ul>
+            <li><strong>19 %-Positionen (Untersuchung 38,00 € + Schmerzmittel 22,00 €):</strong><br>
+            Nettobetrag = <strong>60,00 €</strong> + 19 % USt (<strong>11,40 €</strong>) = <strong>71,40 € brutto</strong>.</li>
+            <li><strong>7 %-Position (Spezial-Nierendiätfutter 40,00 €):</strong><br>
+            Nettobetrag = <strong>40,00 €</strong> + 7 % USt (<strong>2,80 €</strong>) = <strong>42,80 € brutto</strong>.</li>
+            <li><strong>Gesamtsumme brutto:</strong> 71,40 € + 42,80 € = <strong>114,20 €</strong>.</li>
+            <li><strong>Quittungsregel:</strong> Auf einfachen Quittungsvordrucken mit nur einem USt-Feld müssen zwei getrennte Quittungen (eine über 71,40 € inkl. 19 % USt und eine über 42,80 € inkl. 7 % USt) ausgestellt werden, da ein Mischsteuersatz steuerrechtlich unzulässig ist (in Praxissoftware/Rechnung werden beide Steuersätze getrennt ausgewiesen).</li>
+          </ul>
+        `
+      },
+      {
+        id: "f8_s2",
+        title: "Schritt 2: Posteingang sortieren & Ablagearten vergleichen",
+        prompt: "a) Bringen Sie die 6 Schritte der Posteingangsbearbeitung in die richtige Reihenfolge.\nb) Vergleichen Sie darunter stichpunktartig die liegende, stehende, hängende und pendelnde Ablage hinsichtlich ihrer Vor- und Nachteile.",
+        type: "sort_post",
+        items: [
+          { id: "p1", text: "Eingangsstempel anbringen (Eingangsdatum, Bearbeitungsvermerk)", rank: 4 },
+          { id: "p2", text: "Entgegennahme & Vorsortierung (Privatpost/Vertrauliches ungeöffnet weiterleiten)", rank: 1 },
+          { id: "p3", text: "Verteilung über Postmappe an Tierärzte / Mitarbeiter", rank: 6 },
+          { id: "p4", text: "Inhalt, Datum, Unterschrift und Vollständigkeit der Anlagen prüfen", rank: 3 },
+          { id: "p5", text: "Sortieren nach Dringlichkeit (Eilsachen, Skontorechnungen, Laborbefunde)", rank: 5 },
+          { id: "p6", text: "Öffnen der Geschäftspost und Umschlag auf vollständige Entleerung prüfen", rank: 2 }
+        ],
+        extraTextPrompt: "Vergleich der vier Ablagearten (liegend, stehend, hängend, pendelnd) mit Vor- und Nachteilen:",
+        extraPlaceholder: "1. Liegend (Flachablage): Vorteile / Nachteile...\n2. Stehend (Ordner): Vorteile / Nachteile...\n3. Hängend (Hängeregistratur): Vorteile / Nachteile...\n4. Pendelnd (Pendelregistratur): Vorteile / Nachteile...",
+        hint: "Posteingang: Niemals Privatpost oder als „Vertraulich/Persönlich“ gekennzeichnete Briefe öffnen! Bei fehlenden Anlagen sofort auf dem Schreiben vermerken.",
+        solution: `
+          <p><strong>a) Reihenfolge Posteingang:</strong> 1. Entgegennahme/Vorsortierung → 2. Öffnen &amp; Umschlag prüfen → 3. Inhalt/Datum/Unterschrift/Anlagen prüfen → 4. Eingangsstempel → 5. Sortieren nach Dringlichkeit → 6. Verteilung.</p>
+          <p><strong>b) Ablagearten im Vergleich:</strong></p>
+          <ul>
+            <li><strong>Liegend (Flachablage):</strong> (+) sehr günstig, gut für Archiv/Endablage; (−) unübersichtlich, zeitaufwendiges Suchen.</li>
+            <li><strong>Stehend (Ordner):</strong> (+) kostengünstig, gute Übersicht durch Rückenbeschriftung; (−) Lochen/Abheften nötig, toter Raum bei wenig Inhalt.</li>
+            <li><strong>Hängend (Hängeregistratur):</strong> (+) sehr übersichtlich (Reiter), schneller Zugriff ohne Lochen; (−) hohe Anschaffungskosten für Mappen und Spezialschränke.</li>
+            <li><strong>Pendelnd (Pendelregistratur):</strong> (+) platzsparender und günstiger als Hängeregistratur, schneller Zugriff bei dünnen Vorgängen; (−) etwas geringere Übersicht als bei Hängemappen.</li>
+          </ul>
+        `
+      }
+    ]
+  }
+];
+
+let state = {
+  currentCaseIndex: 0,
+  studentName: "",
+  answers: {},
+  completed: {},
+  sortOrders: {},
+  calcValues: {}
+};
+
+let timerSeconds = 24 * 60;
+let timerInterval = null;
+let timerRunning = false;
+let storageAvailable = true;
+
+function init() {
+  loadFromLocal();
+  if (!storageAvailable) {
+    document.getElementById("storageHint").innerHTML =
+      "⚠️ Lokale Vorschau-Ansicht: Nutze zum dauerhaften Speichern bitte <strong>„Export / Sichern“</strong>.";
+  }
+  document.getElementById("studentName").value = state.studentName || "";
+  renderNav();
+  renderCase(state.currentCaseIndex);
+  updateProgress();
+}
+
+function renderNav() {
+  const nav = document.getElementById("navList");
+  nav.innerHTML = "";
+  CASES.forEach((c, idx) => {
+    const li = document.createElement("li");
+    li.className = "nav-item" + (idx === state.currentCaseIndex ? " active" : "");
+    const isDone = !!state.completed[c.id];
+    const hasInput = c.steps.some(s =>
+      (state.answers[s.id] && state.answers[s.id].trim().length > 0) ||
+      (state.answers[s.id + "_extra"] && state.answers[s.id + "_extra"].trim().length > 0)
+    );
+    const dotClass = isDone ? "done" : (hasInput ? "in-progress" : "");
+    li.innerHTML = `
+      <div>
+        <span class="nav-title">${c.shortTitle}</span>
+        <span class="nav-sub">${c.lf.split("•")[0].trim()}</span>
+      </div>
+      <span class="status-dot ${dotClass}" title="${isDone ? 'Als beherrscht markiert' : (hasInput ? 'In Bearbeitung' : 'Offen')}"></span>
+    `;
+    li.onclick = () => selectCase(idx);
+    nav.appendChild(li);
+  });
+}
+
+function selectCase(idx) {
+  state.currentCaseIndex = idx;
+  saveToLocal(false);
+  renderNav();
+  renderCase(idx);
+  resetTimer();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function renderCase(idx) {
+  const c = CASES[idx];
+  const container = document.getElementById("caseContainer");
+  const isDone = !!state.completed[c.id];
+
+  let stepsHTML = c.steps.map(step => {
+    let inputWidget = "";
+    if (step.type === "textarea") {
+      const val = escapeHTML(state.answers[step.id] || "");
+      inputWidget = `<textarea id="in_${step.id}" placeholder="${escapeHTML(step.placeholder || '')}" oninput="updateText('${step.id}', this.value)">${val}</textarea>`;
+    } else if (step.type === "calc_f1") {
+      inputWidget = renderCalcF1(step.id);
+    } else if (step.type === "calc_f4") {
+      inputWidget = renderCalcF4(step.id);
+    } else if (step.type === "calc_f8") {
+      inputWidget = renderCalcF8(step.id);
+    } else if (step.type.startsWith("sort_")) {
+      inputWidget = renderSortWidget(step);
+    }
+
+    return `
+      <div class="step-card">
+        <div class="step-header">
+          <div class="step-title">${step.title}</div>
+          <div class="step-actions">
+            <button type="button" class="btn-outline btn-sm" onclick="toggleBox('hint_${step.id}')">💡 Tipp</button>
+            <button type="button" class="btn-outline btn-sm" onclick="toggleBox('sol_${step.id}')">✅ Musterlösung</button>
+          </div>
+        </div>
+        <p style="margin-top:0;font-size:0.95rem;white-space:pre-line;">${step.prompt}</p>
+        ${inputWidget}
+        <div class="hint-box" id="hint_${step.id}">
+          <h4>💡 Lösungshinweis</h4>
+          <div>${step.hint}</div>
+        </div>
+        <div class="solution-box" id="sol_${step.id}">
+          <h4>✅ Musterlösung &amp; Erwartungshorizont</h4>
+          <div>${step.solution}</div>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  container.innerHTML = `
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+      <span class="badge">${c.lf}</span>
+      <span class="badge badge-accent">Fall ${idx + 1} von ${CASES.length}</span>
+    </div>
+    <h2 style="margin:4px 0 12px;color:var(--primary);font-size:1.3rem;">${c.title}</h2>
+    <div class="situation-box">
+      <h3>📋 Ausgangssituation</h3>
+      ${c.situation}
+    </div>
+    <h3 style="color:var(--primary);margin:20px 0 12px;">✍️ Arbeitsaufträge &amp; Selbstüberprüfung</h3>
+    ${stepsHTML}
+
+    <div class="self-check-bar">
+      <label style="display:flex;align-items:center;gap:12px;cursor:pointer;font-weight:700;min-height:44px;">
+        <input type="checkbox" style="width:24px;height:24px;accent-color:var(--success);flex-shrink:0;" ${isDone ? "checked" : ""} onchange="toggleCompleted('${c.id}', this.checked)">
+        <span>Ich habe diesen Prüfungsfall vollständig bearbeitet und beherrsche die Lösungsschritte.</span>
+      </label>
+      <button type="button" class="btn-accent btn-sm" onclick="saveToLocal(true)">💾 Fortschritt sichern</button>
+    </div>
+
+    <div class="footer-nav">
+      <button type="button" class="btn-outline" ${idx === 0 ? "disabled style='opacity:0.45;'" : `onclick="selectCase(${idx - 1})"`}>⬅️ Vorheriger Fall</button>
+      <span style="font-size:0.85rem;color:var(--muted);">Tipp: Übe anschließend einen 6-minütigen freien Fachvortrag!</span>
+      <button type="button" class="btn-primary" ${idx === CASES.length - 1 ? "disabled style='opacity:0.45;'" : `onclick="selectCase(${idx + 1})"`}>Nächster Fall ➡️</button>
+    </div>
+  `;
+}
+
+/* Interactive Calculation Widgets (inputmode="decimal" für iPad-Ziffernblock) */
+function getCalcVal(key) {
+  return escapeHTML(state.calcValues[key] || "");
+}
+function setCalcVal(key, val) {
+  state.calcValues[key] = val;
+  saveToLocal(false);
+  renderNav();
+}
+
+function renderCalcF1(stepId) {
+  const rows = [
+    { key: "lp", label: "Listenpreis (netto)" },
+    { key: "rabatt", label: "− Rabatt (€)" },
+    { key: "zep", label: "= Zieleinkaufspreis (€)" },
+    { key: "skonto", label: "− Skonto (€)" },
+    { key: "bep", label: "= Bareinkaufspreis (€)" },
+    { key: "bezug", label: "+ Bezugskosten (€)" },
+    { key: "bp", label: "= Bezugspreis netto (€)", bold: true }
+  ];
+  const cols = ["vetsono", "meditier", "sonoprax"];
+  return `
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Kalkulationsschema</th><th>VetSono GmbH (€)</th><th>MediTier AG (€)</th><th>SonoPrax KG (€)</th></tr>
+        </thead>
+        <tbody>
+          ${rows.map(r => `
+            <tr>
+              <td style="${r.bold ? 'font-weight:700;background:#eef5fa;' : ''}">${r.label}</td>
+              ${cols.map(col => `
+                <td style="${r.bold ? 'background:#eef5fa;' : ''}">
+                  <input type="text" inputmode="decimal" class="calc-input" id="c_${stepId}_${col}_${r.key}" value="${getCalcVal(stepId+'_'+col+'_'+r.key)}" placeholder="0,00" oninput="setCalcVal('${stepId}_${col}_${r.key}', this.value)">
+                </td>
+              `).join("")}
+            </tr>
+          `).join("")}
+        </tbody>
+      </table>
+    </div>
+    <button type="button" class="btn-primary btn-sm" onclick="checkCalcF1('${stepId}')">🔍 Bezugspreise prüfen</button>
+    <div id="fb_${stepId}" style="margin-top:8px;font-weight:600;font-size:0.92rem;"></div>
+  `;
+}
+
+function parseEuro(str) {
+  if (!str) return NaN;
+  return parseFloat(str.replace(/\./g, "").replace(",", ".").replace(/[^\d.-]/g, ""));
+}
+
+function checkCalcF1(stepId) {
+  const expected = { vetsono: 22344.00, meditier: 22756.20, sonoprax: 23320.00 };
+  let okCount = 0;
+  Object.keys(expected).forEach(col => {
+    const el = document.getElementById(`c_${stepId}_${col}_bp`);
+    const val = parseEuro(el.value);
+    if (!isNaN(val) && Math.abs(val - expected[col]) < 0.05) {
+      el.style.borderColor = "var(--success)";
+      el.style.background = "var(--success-bg)";
+      okCount++;
+    } else {
+      el.style.borderColor = "var(--danger)";
+      el.style.background = "var(--danger-bg)";
+    }
+  });
+  const fb = document.getElementById(`fb_${stepId}`);
+  fb.innerHTML = okCount === 3
+    ? "<span style='color:var(--success);'>🎉 Perfekt! Alle drei Bezugspreise sind korrekt berechnet.</span>"
+    : `<span style='color:var(--danger);'>${okCount} von 3 Bezugspreisen stimmen. Prüfe die rot markierten Felder (Reihenfolge: Rabatt → Skonto → Transport).</span>`;
+}
+
+function renderCalcF4(stepId) {
+  const fields = [
+    { key: "stkl", label: "Lohnsteuerklasse / Kinderfreibetrag (z. B. IV / 0)", placeholder: "IV / 0", mode: "text" },
+    { key: "brutto", label: "Gesamtbrutto (Grundgehalt + AG-VL) in €", placeholder: "3235,00", mode: "decimal" },
+    { key: "steuern", label: "Summe Steuern (LSt + KiSt) in €", placeholder: "385,21", mode: "decimal" },
+    { key: "sv_an", label: "Summe SV-Beiträge Arbeitnehmer in €", placeholder: "700,23", mode: "decimal" },
+    { key: "netto", label: "Nettoentgelt in €", placeholder: "2149,56", mode: "decimal" },
+    { key: "auszahlung", label: "Auszahlungsbetrag (nach Abzug gesamter VL-Sparrate 50 €) in €", placeholder: "2099,56", mode: "decimal" }
+  ];
+  return `
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Abrechnungsposition</th><th>Dein Ergebnis</th></tr></thead>
+        <tbody>
+          ${fields.map(f => `
+            <tr>
+              <td><strong>${f.label}</strong></td>
+              <td><input type="text" inputmode="${f.mode}" class="calc-input" style="width:155px !important;" id="c_${stepId}_${f.key}" value="${getCalcVal(stepId+'_'+f.key)}" placeholder="${f.placeholder}" oninput="setCalcVal('${stepId}_${f.key}', this.value)"></td>
+            </tr>
+          `).join("")}
+        </tbody>
+      </table>
+    </div>
+    <button type="button" class="btn-primary btn-sm" onclick="checkCalcF4('${stepId}')">🔍 Abrechnungswerte prüfen</button>
+    <div id="fb_${stepId}" style="margin-top:8px;font-weight:600;font-size:0.92rem;"></div>
+  `;
+}
+
+function checkCalcF4(stepId) {
+  const expected = { brutto: 3235.00, steuern: 385.21, sv_an: 700.23, netto: 2149.56, auszahlung: 2099.56 };
+  let ok = 0;
+  Object.keys(expected).forEach(k => {
+    const el = document.getElementById(`c_${stepId}_${k}`);
+    const val = parseEuro(el.value);
+    if (!isNaN(val) && Math.abs(val - expected[k]) < 0.05) {
+      el.style.borderColor = "var(--success)";
+      el.style.background = "var(--success-bg)";
+      ok++;
+    } else {
+      el.style.borderColor = "var(--danger)";
+      el.style.background = "var(--danger-bg)";
+    }
+  });
+  const fb = document.getElementById(`fb_${stepId}`);
+  fb.innerHTML = ok === 5
+    ? "<span style='color:var(--success);'>🎉 Hervorragend! Alle Beträge der Gehaltsabrechnung stimmen exakt.</span>"
+    : `<span style='color:var(--danger);'>${ok} von 5 Beträgen stimmen. Achte auf den PV-Kinderlosenzuschlag (+0,60 %) und die gesamte VL-Überweisung von 50,00 €.</span>`;
+}
+
+function renderCalcF8(stepId) {
+  const fields = [
+    { key: "brutto19", label: "Bruttobetrag Leistungen & Arzneimittel (inkl. 19 % USt) in €" },
+    { key: "brutto7", label: "Bruttobetrag Spezial-Diätfutter (inkl. 7 % USt) in €" },
+    { key: "gesamt", label: "Gesamt-Rechnungsbetrag (brutto) in €" }
+  ];
+  const txtVal = escapeHTML(state.answers[stepId] || "");
+  return `
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Position</th><th>Betrag (€)</th></tr></thead>
+        <tbody>
+          ${fields.map(f => `
+            <tr>
+              <td><strong>${f.label}</strong></td>
+              <td><input type="text" inputmode="decimal" class="calc-input" style="width:145px !important;" id="c_${stepId}_${f.key}" value="${getCalcVal(stepId+'_'+f.key)}" placeholder="0,00" oninput="setCalcVal('${stepId}_${f.key}', this.value)"></td>
+            </tr>
+          `).join("")}
+        </tbody>
+      </table>
+    </div>
+    <button type="button" class="btn-primary btn-sm" onclick="checkCalcF8('${stepId}')">🔍 Beträge prüfen</button>
+    <div id="fb_${stepId}" style="margin:8px 0 12px;font-weight:600;font-size:0.92rem;"></div>
+    <textarea placeholder="Erläutere hier die Regelung zu unterschiedlichen Umsatzsteuersätzen auf Quittungen..." oninput="updateText('${stepId}', this.value)">${txtVal}</textarea>
+  `;
+}
+
+function checkCalcF8(stepId) {
+  const expected = { brutto19: 71.40, brutto7: 42.80, gesamt: 114.20 };
+  let ok = 0;
+  Object.keys(expected).forEach(k => {
+    const el = document.getElementById(`c_${stepId}_${k}`);
+    const val = parseEuro(el.value);
+    if (!isNaN(val) && Math.abs(val - expected[k]) < 0.03) {
+      el.style.borderColor = "var(--success)";
+      el.style.background = "var(--success-bg)";
+      ok++;
+    } else {
+      el.style.borderColor = "var(--danger)";
+      el.style.background = "var(--danger-bg)";
+    }
+  });
+  const fb = document.getElementById(`fb_${stepId}`);
+  fb.innerHTML = ok === 3
+    ? "<span style='color:var(--success);'>🎉 Richtig! 71,40 € (19 %) + 42,80 € (7 %) = 114,20 € brutto.</span>"
+    : `<span style='color:var(--danger);'>${ok} von 3 Werten korrekt. Prüfe die Trennung zwischen 19 % (Untersuchung + Medikament) und 7 % (Futtermittel).</span>`;
+}
+
+/* Interactive Sorting Widget */
+function renderSortWidget(step) {
+  if (!state.sortOrders[step.id]) {
+    state.sortOrders[step.id] = step.items.map(i => i.id);
+  }
+  const order = state.sortOrders[step.id];
+  const itemMap = Object.fromEntries(step.items.map(i => [i.id, i]));
+
+  let extraHTML = "";
+  if (step.extraTextPrompt) {
+    const val = escapeHTML(state.answers[step.id + "_extra"] || "");
+    extraHTML = `
+      <p style="margin:16px 0 6px;font-weight:600;">${step.extraTextPrompt}</p>
+      <textarea placeholder="${escapeHTML(step.extraPlaceholder || '')}" oninput="updateText('${step.id}_extra', this.value)">${val}</textarea>
+    `;
+  }
+
+  return `
+    <ul class="sort-list" id="sort_${step.id}">
+      ${order.map((itemId, idx) => {
+        const item = itemMap[itemId];
+        return `
+          <li class="sort-item" data-id="${item.id}" data-rank="${item.rank}">
+            <span><strong>${idx + 1}.</strong> ${escapeHTML(item.text)}</span>
+            <div class="sort-controls">
+              <button type="button" class="btn-outline" ${idx === 0 ? "disabled" : ""} onclick="moveSortItem('${step.id}', ${idx}, -1)" title="Nach oben">⬆️</button>
+              <button type="button" class="btn-outline" ${idx === order.length - 1 ? "disabled" : ""} onclick="moveSortItem('${step.id}', ${idx}, 1)" title="Nach unten">⬇️</button>
+            </div>
+          </li>
+        `;
+      }).join("")}
+    </ul>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px;">
+      <button type="button" class="btn-primary btn-sm" onclick="checkSortOrder('${step.id}')">🔍 Reihenfolge prüfen</button>
+      <span id="sort_fb_${step.id}" style="font-size:0.9rem;font-weight:600;"></span>
+    </div>
+    ${extraHTML}
+  `;
+}
+
+function moveSortItem(stepId, idx, dir) {
+  const arr = state.sortOrders[stepId];
+  const target = idx + dir;
+  if (target < 0 || target >= arr.length) return;
+  [arr[idx], arr[target]] = [arr[target], arr[idx]];
+  saveToLocal(false);
+  renderCase(state.currentCaseIndex);
+}
+
+function checkSortOrder(stepId) {
+  const list = document.getElementById(`sort_${stepId}`);
+  const items = Array.from(list.querySelectorAll(".sort-item"));
+  let correctCount = 0;
+  items.forEach((li, idx) => {
+    const expectedRank = parseInt(li.getAttribute("data-rank"), 10);
+    li.classList.remove("correct", "wrong");
+    if (expectedRank === idx + 1) {
+      li.classList.add("correct");
+      correctCount++;
+    } else {
+      li.classList.add("wrong");
+    }
+  });
+  const fb = document.getElementById(`sort_fb_${stepId}`);
+  fb.innerHTML = correctCount === items.length
+    ? "<span style='color:var(--success);'>🎉 Perfekt! Alle Positionen sind in der exakten Reihenfolge.</span>"
+    : `<span style='color:var(--danger);'>${correctCount} von ${items.length} Positionen stehen bereits an der richtigen Stelle (grün).</span>`;
+}
+
+function toggleBox(id) {
+  const el = document.getElementById(id);
+  el.classList.toggle("open");
+}
+
+function updateText(id, value) {
+  state.answers[id] = value;
+  saveToLocal(false);
+  renderNav();
+}
+
+function toggleCompleted(caseId, checked) {
+  state.completed[caseId] = checked;
+  saveToLocal(true);
+  renderNav();
+  updateProgress();
+}
+
+function updateProgress() {
+  const doneCount = CASES.filter(c => !!state.completed[c.id]).length;
+  document.getElementById("progressText").textContent = `${doneCount} / ${CASES.length} erledigt`;
+  document.getElementById("progressBar").style.width = `${(doneCount / CASES.length) * 100}%`;
+}
+
+/* 24-Minute Timer */
+function formatTime(sec) {
+  const m = Math.floor(sec / 60).toString().padStart(2, "0");
+  const s = (sec % 60).toString().padStart(2, "0");
+  return `${m}:${s}`;
+}
+
+function updateTimerUI() {
+  const disp = document.getElementById("timerDisplay");
+  const bar = document.getElementById("timerBar");
+  disp.textContent = formatTime(timerSeconds);
+  bar.classList.remove("warning", "expired");
+  if (timerSeconds === 0) {
+    bar.classList.add("expired");
+  } else if (timerSeconds <= 5 * 60) {
+    bar.classList.add("warning");
+  }
+}
+
+function toggleTimer() {
+  const btn = document.getElementById("timerStartBtn");
+  if (timerRunning) {
+    clearInterval(timerInterval);
+    timerRunning = false;
+    btn.textContent = "▶️ Timer fortsetzen";
+  } else {
+    if (timerSeconds <= 0) timerSeconds = 24 * 60;
+    timerRunning = true;
+    btn.textContent = "⏸️ Timer pausieren";
+    timerInterval = setInterval(() => {
+      if (timerSeconds > 0) {
+        timerSeconds--;
+        updateTimerUI();
+      } else {
+        clearInterval(timerInterval);
+        timerRunning = false;
+        btn.textContent = "▶️ Neu starten";
+        showToast("⏰ Die 24 Minuten Vorbereitungszeit sind abgelaufen!");
+      }
+    }, 1000);
+  }
+}
+
+function resetTimer() {
+  clearInterval(timerInterval);
+  timerRunning = false;
+  timerSeconds = 24 * 60;
+  document.getElementById("timerStartBtn").textContent = "▶️ Timer starten";
+  updateTimerUI();
+}
+
+/* Persistence & iPad-safe Export */
+function saveToLocal(notify) {
+  state.studentName = document.getElementById("studentName").value;
+  try {
+    localStorage.setItem("tfa_pruefungsvorbereitung_v1", JSON.stringify(state));
+    if (notify) showToast("💾 Bearbeitungsstand gespeichert.");
+  } catch (e) {
+    storageAvailable = false;
+    if (notify) showToast("⚠️ Bitte nutze „Export / Sichern“, um deinen Stand als Datei zu sichern.");
+  }
+}
+
+function loadFromLocal() {
+  try {
+    const raw = localStorage.getItem("tfa_pruefungsvorbereitung_v1");
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      state = Object.assign(state, parsed);
+    }
+  } catch (e) {
+    storageAvailable = false;
+  }
+}
+
+function buildPlainTextSummary() {
+  saveToLocal(false);
+  const name = state.studentName || "Prüfling";
+  const dateStr = new Date().toLocaleDateString("de-DE");
+  let out = `PRÜFUNGSVORBEREITUNG TFA (KAUFMÄNNISCHER TEIL)\nPrüfling: ${name} | Datum: ${dateStr}\n==================================================\n\n`;
+  CASES.forEach((c, i) => {
+    const status = state.completed[c.id] ? "[ERLEDIGT]" : "[IN BEARBEITUNG]";
+    out += `${i + 1}. ${c.title} ${status}\n--------------------------------------------------\n`;
+    c.steps.forEach(s => {
+      out += `* ${s.title}\n`;
+      const txt = state.answers[s.id] || state.answers[s.id + "_extra"] || "";
+      if (txt) out += `${txt}\n`;
+      if (s.type.startsWith("calc_")) {
+        const entries = Object.entries(state.calcValues).filter(([k]) => k.startsWith(s.id + "_"));
+        entries.forEach(([k, v]) => {
+          out += `  - ${k.replace(s.id + "_", "")}: ${v}\n`;
+        });
+      }
+      if (s.type.startsWith("sort_") && state.sortOrders[s.id]) {
+        const itemMap = Object.fromEntries(s.items.map(it => [it.id, it.text]));
+        state.sortOrders[s.id].forEach((id, idx) => {
+          out += `  ${idx + 1}. ${itemMap[id]}\n`;
+        });
+      }
+      out += "\n";
+    });
+  });
+  return out;
+}
+
+function openExportModal() {
+  document.getElementById("plainExportBox").value = buildPlainTextSummary();
+  document.getElementById("exportModal").classList.add("open");
+}
+
+function closeExportModal() {
+  document.getElementById("exportModal").classList.remove("open");
+}
+
+async function shareSummaryNative() {
+  const text = buildPlainTextSummary();
+  const safeName = (state.studentName || "Pruefling").replace(/[^a-zA-Z0-9_-]/g, "_");
+  if (navigator.share) {
+    try {
+      const file = new File([text], `TFA_Ausarbeitung_${safeName}.txt`, { type: "text/plain" });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({ title: "TFA Prüfungsvorbereitung", files: [file] });
+        return;
+      }
+      await navigator.share({ title: "TFA Prüfungsvorbereitung", text: text });
+    } catch (err) {
+      if (err.name !== "AbortError") copyPlainExport();
+    }
+  } else {
+    copyPlainExport();
+  }
+}
+
+function copyPlainExport() {
+  const box = document.getElementById("plainExportBox");
+  box.select();
+  box.setSelectionRange(0, 99999);
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(box.value).then(() => showToast("📋 Ausarbeitung in Zwischenablage kopiert!"));
+  } else {
+    document.execCommand("copy");
+    showToast("📋 Ausarbeitung in Zwischenablage kopiert!");
+  }
+}
+
+function triggerDownload(content, filename, mime) {
+  const blob = new Blob([content], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => {
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }, 500);
+}
+
+function downloadProgressJSON() {
+  saveToLocal(false);
+  const safeName = (state.studentName || "Pruefling").replace(/[^a-zA-Z0-9_-]/g, "_");
+  triggerDownload(JSON.stringify(state, null, 2), `TFA_Stand_${safeName}.json`, "application/json");
+  showToast("⬇️ Sicherungsdatei (.json) heruntergeladen.");
+}
+
+function importProgressJSON(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const imported = JSON.parse(e.target.result);
+      state = Object.assign(state, imported);
+      document.getElementById("studentName").value = state.studentName || "";
+      saveToLocal(false);
+      renderNav();
+      renderCase(state.currentCaseIndex);
+      updateProgress();
+      closeExportModal();
+      showToast("⬆️ Bearbeitungsstand erfolgreich geladen!");
+    } catch (err) {
+      alert("Fehler beim Laden der Datei. Bitte wähle eine gültige .json-Sicherungsdatei.");
+    }
+  };
+  reader.readAsText(file);
+}
+
+function exportSummaryHTML() {
+  saveToLocal(false);
+  const name = escapeHTML(state.studentName || "Unbekannter Prüfling");
+  const dateStr = new Date().toLocaleDateString("de-DE");
+  let body = `<h1>Prüfungsvorbereitung TFA (Kaufmännischer Teil) – Ausarbeitung</h1>
+    <p><strong>Prüfling:</strong> ${name} | <strong>Datum:</strong> ${dateStr}</p><hr>`;
+
+  CASES.forEach((c, i) => {
+    const status = state.completed[c.id] ? "✅ Als beherrscht markiert" : "⏳ In Bearbeitung";
+    body += `<h2>${i + 1}. ${escapeHTML(c.title)} (${status})</h2>`;
+    c.steps.forEach(s => {
+      body += `<h3>${escapeHTML(s.title)}</h3>`;
+      const txt = state.answers[s.id] || state.answers[s.id + "_extra"] || "";
+      if (txt) {
+        body += `<pre style="white-space:pre-wrap;font-family:inherit;background:#f8fafc;padding:10px;border:1px solid #cbd5e1;">${escapeHTML(txt)}</pre>`;
+      }
+      if (s.type.startsWith("calc_")) {
+        const entries = Object.entries(state.calcValues).filter(([k]) => k.startsWith(s.id + "_"));
+        if (entries.length) {
+          body += `<ul>` + entries.map(([k, v]) => `<li><code>${escapeHTML(k.replace(s.id + "_", ""))}</code>: ${escapeHTML(v)}</li>`).join("") + `</ul>`;
+        }
+      }
+      if (s.type.startsWith("sort_") && state.sortOrders[s.id]) {
+        const itemMap = Object.fromEntries(s.items.map(it => [it.id, it.text]));
+        body += `<ol>` + state.sortOrders[s.id].map(id => `<li>${escapeHTML(itemMap[id])}</li>`).join("") + `</ol>`;
+      }
+    });
+  });
+
+  const fullHTML = `<!DOCTYPE html><html lang="de"><head><meta charset="UTF-8"><title>Ausarbeitung TFA – ${name}</title>
+    <style>body{font-family:-apple-system,Arial,sans-serif;max-width:900px;margin:30px auto;line-height:1.5;color:#1e293b;}h1,h2{color:#1a4b6e;}</style>
+    </head><body>${body}</body></html>`;
+
+  triggerDownload(fullHTML, `TFA_Ausarbeitung_${name.replace(/[^a-zA-Z0-9_-]/g, "_")}.html`, "text/html;charset=utf-8");
+  showToast("📄 Ausarbeitung als HTML heruntergeladen.");
+}
+
+function resetAllData() {
+  if (!confirm("Möchtest du wirklich alle eingegebenen Antworten und Häkchen unwiderruflich löschen?")) return;
+  try { localStorage.removeItem("tfa_pruefungsvorbereitung_v1"); } catch (e) {}
+  state = { currentCaseIndex: 0, studentName: "", answers: {}, completed: {}, sortOrders: {}, calcValues: {} };
+  document.getElementById("studentName").value = "";
+  renderNav();
+  renderCase(0);
+  updateProgress();
+  resetTimer();
+  showToast("🗑️ Alle Eingaben wurden zurückgesetzt.");
+}
+
+/* Modal & Helpers */
+function openAnlagenModal() {
+  document.getElementById("anlagenModal").classList.add("open");
+}
+function closeAnlagenModal() {
+  document.getElementById("anlagenModal").classList.remove("open");
+}
+function switchTab(ev, tabId) {
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+  document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+  ev.target.classList.add("active");
+  document.getElementById(tabId).classList.add("active");
+}
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 2800);
+}
+
+function escapeHTML(str) {
+  return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+init();
+</script>
+</body>
+</html>
